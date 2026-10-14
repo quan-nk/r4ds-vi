@@ -32,7 +32,7 @@ Bằng việc đóng góp vào cuốn sách này, bạn đồng ý tuân thủ c
 
 ## Về bản dịch {.unnumbered}
 
-Bản dịch tiếng Việt của "R cho Khoa học Dữ liệu" là dự án cá nhân của Nguyễn Khởi Quân với mục tiêu giúp việc học Khoa học Dữ liệu với R trở nên dễ tiếp cận hơn với người đọc tiếng Việt.
+Bản dịch tiếng Việt của "R cho Khoa học Dữ liệu" là dự án cá nhân của [Nguyễn Khởi Quân](https://quannk.com/) với mục tiêu giúp việc học Khoa học Dữ liệu với R trở nên dễ tiếp cận hơn với người đọc tiếng Việt.
 
 Lưu ý rằng đây là bản dịch của cuốn sách gốc, vì vậy khi các tác giả đề cập đến bản thân theo ngôi thứ nhất, đó là Hadley Wickham, Mine Çetinkaya-Rundel & Garrett Grolemund, không phải người dịch.
 
