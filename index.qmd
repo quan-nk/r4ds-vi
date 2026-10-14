@@ -23,7 +23,7 @@ Nếu bạn nói một ngôn ngữ khác, bạn có thể quan tâm đến các 
 và phiên bản thứ 2
 
 -   [Tiếng Tây Ban Nha](https://davidrsch.github.io/r4ds-es/)
--   [Tiếng Việt](https://quan-nk.github.io/r4ds-vi/) 
+-   [Tiếng Việt](https://vn.r4ds.hadley.nz/) 
 
 Bạn có thể tìm các đáp án gợi ý cho bài tập trong sách tại <https://mine-cetinkaya-rundel.github.io/r4ds-solutions>.
 

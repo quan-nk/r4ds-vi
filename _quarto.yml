@@ -17,7 +17,7 @@ book:
       Cuốn sách này được xây dựng bằng <a href="https://quarto.org/">Quarto</a>.
   cover-image: cover.jpg
   favicon: cover.jpg
-  site-url: https://quan-nk.github.io/r4ds-vi/
+  site-url: https://vn.r4ds.hadley.nz/
   repo-url: https://github.com/quan-nk/r4ds-vi/
   repo-branch: main
   repo-actions: [edit, issue]
