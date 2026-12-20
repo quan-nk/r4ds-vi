@@ -10,7 +10,7 @@ source("_common.R")
 Trong @sec-exploratory-data-analysis, bạn đã học cách sử dụng biểu đồ như công cụ *khám phá*.
 Khi tạo biểu đồ khám phá, bạn biết---ngay trước khi nhìn---biểu đồ sẽ hiển thị biến nào.
 Bạn tạo mỗi biểu đồ cho một mục đích, xem nhanh, rồi chuyển sang biểu đồ tiếp theo.
-Trong hầu hết phân tích, bạn sẽ tạo row chục hoặc row trăm biểu đồ, phần lớn bị bỏ ngay.
+Trong hầu hết phân tích, bạn sẽ tạo hàng chục hoặc hàng trăm biểu đồ, phần lớn bị bỏ ngay.
 
 Giờ bạn đã hiểu dữ liệu, bạn cần *truyền đạt* sự hiểu biết đến người khác.
 Khán giả có thể không có kiến thức nền tảng như bạn và không đầu tư sâu vào dữ liệu.
@@ -49,7 +49,7 @@ Bạn thêm nhãn bằng function `labs()`.
 #|   Biểu đồ phân tán hiệu suất nhiên liệu cao tốc theo dung tích động cơ,
 #|   điểm tô màu theo loại xe. Đường cong trơn được phủ lên. Trục x gắn nhãn
 #|   "Engine displacement (L)", trục y gắn nhãn "Highway fuel economy (mpg)".
-#|   Chú giải gắn nhãn "Car type". Tiêu đề, phụ đề và comment nguồn dữ liệu.
+#|   Chú giải gắn nhãn "Car type". Tiêu đề, phụ đề và chú thích nguồn dữ liệu.
 ggplot(mpg, aes(x = displ, y = hwy)) +
   geom_point(aes(color = class)) +
   geom_smooth(se = FALSE) +
@@ -166,7 +166,7 @@ ggplot(mpg, aes(x = displ, y = hwy, color = drv)) +
 
 Lưu ý cách dùng `hjust` (căn ngang) và `vjust` (căn dọc) để kiểm soát vị trí nhãn.
 
-Tuy nhiên, biểu đồ comment ở trên khó đọc vì nhãn chồng chéo nhau và với điểm.
+Tuy nhiên, biểu đồ chú thích ở trên khó đọc vì nhãn chồng chéo nhau và với điểm.
 Chúng ta có thể dùng function `geom_label_repel()` từ package ggrepel để giải quyết cả hai vấn đề.
 Gói mở rộng này tự động điều chỉnh nhãn để không chồng chéo:
 
@@ -207,7 +207,7 @@ ggplot(mpg, aes(x = displ, y = hwy)) +
   )
 ```
 
-Ngoài `geom_text()` và `geom_label()`, bạn có nhiều geom khác trong ggplot2 để comment biểu đồ.
+Ngoài `geom_text()` và `geom_label()`, bạn có nhiều geom khác trong ggplot2 để chú thích biểu đồ.
 Một vài ý tưởng:
 
 -   Dùng `geom_hline()` và `geom_vline()` để thêm đường tham chiếu.
@@ -221,8 +221,8 @@ Một vài ý tưởng:
 -   Dùng `geom_segment()` với argument `arrow` để vẽ mũi tên chỉ đến điểm.
     Dùng aesthetic `x` và `y` cho vị trí bắt đầu, `xend` và `yend` cho vị trí kết thúc.
 
-Function tiện dụng khác để thêm comment là `annotate()`.
-Theo nguyên tắc chung, geom hữu ích cho đánh dấu tập con dữ liệu trong khi `annotate()` hữu ích cho thêm một hoặc vài phần tử comment.
+Function tiện dụng khác để thêm chú thích là `annotate()`.
+Theo nguyên tắc chung, geom hữu ích cho đánh dấu tập con dữ liệu trong khi `annotate()` hữu ích cho thêm một hoặc vài phần tử chú thích.
 
 Để minh họa `annotate()`, hãy tạo văn bản để thêm vào biểu đồ.
 Văn bản hơi dài nên dùng `stringr::str_wrap()` để tự động xuống dòng:
@@ -233,14 +233,14 @@ trend_text <- "Larger engine sizes tend to have lower fuel economy." |>
 trend_text
 ```
 
-Rồi thêm hai lớp comment: một với label geom và một với segment geom.
-Aesthetic `x` và `y` trong cả hai định nghĩa nơi comment bắt đầu, và `xend` và `yend` trong segment định nghĩa vị trí kết thúc.
+Rồi thêm hai lớp chú thích: một với label geom và một với segment geom.
+Aesthetic `x` và `y` trong cả hai định nghĩa nơi chú thích bắt đầu, và `xend` và `yend` trong segment định nghĩa vị trí kết thúc.
 Lưu ý segment được tạo kiểu mũi tên.
 
 ```{r}
 #| fig-alt: |
 #|   Biểu đồ phân tán hiệu suất nhiên liệu cao tốc theo dung tích động cơ.
-#|   Mũi tên đỏ hướng xuống theo xu hướng điểm, với comment đỏ bên cạnh.
+#|   Mũi tên đỏ hướng xuống theo xu hướng điểm, với chú thích đỏ bên cạnh.
 ggplot(mpg, aes(x = displ, y = hwy)) +
   geom_point() +
   annotate(
@@ -256,7 +256,7 @@ ggplot(mpg, aes(x = displ, y = hwy)) +
 ```
 
 Chú thích là công cụ mạnh mẽ để truyền đạt phát hiện chính và đặc điểm thú vị.
-Giới hạn duy nhất là trí tưởng tượng (và sự kiên nhẫn định vị comment cho đẹp)!
+Giới hạn duy nhất là trí tưởng tượng (và sự kiên nhẫn định vị chú thích cho đẹp)!
 
 ### Bài tập
 
@@ -354,7 +354,7 @@ ggplot(mpg, aes(x = displ, y = hwy, color = drv)) +
 ```
 
 Đối số `labels` kết hợp với function gắn nhãn từ package scales cũng hữu ích để định dạng số thành tiền tệ, phần trăm, v.v.
-Biểu đồ bên trái hiển thị gắn nhãn mặc định với `label_dollar()`, thêm ký hiệu đô la và dấu phẩy phân cách row nghìn.
+Biểu đồ bên trái hiển thị gắn nhãn mặc định với `label_dollar()`, thêm ký hiệu đô la và dấu phẩy phân cách hàng nghìn.
 Biểu đồ bên phải tùy chỉnh thêm bằng cách chia giá trị cho 1.000 và thêm hậu tố "K" cùng break tùy chỉnh.
 Lưu ý `breaks` dùng scale gốc của dữ liệu.
 
@@ -418,7 +418,7 @@ Bạn sẽ thường dùng `breaks` và `labels` để chỉnh trục.
 Dù chúng cũng hoạt động cho chú giải, có vài kỹ thuật khác hay dùng hơn.
 
 Để kiểm soát vị trí tổng thể của chú giải, dùng thiết lập `theme()`.
-Chúng ta sẽ quay lại theme (theme) cuối chương, nhưng tóm tắt, chúng kiểm soát phần không phải dữ liệu.
+Chúng ta sẽ quay lại theme cuối chương, nhưng tóm tắt, chúng kiểm soát phần không phải dữ liệu.
 Thiết lập `legend.position` kiểm soát nơi chú giải được vẽ:
 
 ```{r}
@@ -759,7 +759,7 @@ Trong trường hợp này, bạn có thể dùng facet, nhưng kỹ thuật nà
 
 ## Chủ đề {#sec-themes}
 
-Cuối cùng, bạn có thể tùy chỉnh phần không phải dữ liệu với theme (theme):
+Cuối cùng, bạn có thể tùy chỉnh phần không phải dữ liệu với theme:
 
 ```{r}
 #| message: false
@@ -787,7 +787,7 @@ Bạn cũng có thể tạo theme riêng để phù hợp với phong cách côn
 #| echo: false
 #| fig-cap: Tám theme tích hợp trong ggplot2.
 #| fig-alt: |
-#|   Tám biểu đồ column, mỗi cái với một trong tám theme tích hợp.
+#|   Tám biểu đồ cột, mỗi cái với một trong tám theme tích hợp.
 knitr::include_graphics("images/visualization-themes.png")
 ```
 
@@ -796,12 +796,12 @@ Chúng ta đã thấy `legend.position` kiểm soát vị trí chú giải.
 Nhiều khía cạnh khác có thể tùy chỉnh bằng `theme()`.
 Ví dụ, trong biểu đồ dưới chúng ta thay đổi hướng chú giải và thêm viền đen.
 Tùy chỉnh hộp chú giải và phần tử tiêu đề được thực hiện với function `element_*()`.
-Các phần tử theme kiểm soát vị trí tiêu đề và comment là `plot.title.position` và `plot.caption.position`, được đặt thành `"plot"` để căn chỉnh với toàn bộ vùng biểu đồ.
+Các phần tử theme kiểm soát vị trí tiêu đề và chú thích là `plot.title.position` và `plot.caption.position`, được đặt thành `"plot"` để căn chỉnh với toàn bộ vùng biểu đồ.
 
 ```{r}
 #| fig-alt: |
 #|   Biểu đồ phân tán hiệu suất nhiên liệu theo dung tích, tô màu theo
-#|   hệ dẫn động. Tiêu đề và comment căn trái, chú giải nằm trong biểu
+#|   hệ dẫn động. Tiêu đề và chú thích căn trái, chú giải nằm trong biểu
 #|   đồ với viền đen.
 ggplot(mpg, aes(x = displ, y = hwy, color = drv)) +
   geom_point() +
@@ -871,7 +871,7 @@ p3 <- ggplot(mpg, aes(x = cty, y = hwy)) +
 (p1 | p3) / p2
 ```
 
-Ngoài ra, patchwork cho phép gom chú giải từ nhiều biểu đồ, tùy chỉnh vị trí chú giải cùng kích thước biểu đồ, và thêm tiêu đề, phụ đề, comment chung.
+Ngoài ra, patchwork cho phép gom chú giải từ nhiều biểu đồ, tùy chỉnh vị trí chú giải cùng kích thước biểu đồ, và thêm tiêu đề, phụ đề, chú thích chung.
 Dưới đây chúng ta tạo 5 biểu đồ.
 Chúng ta tắt chú giải trên biểu đồ hộp và phân tán, gom chú giải cho biểu đồ mật độ lên trên bằng `& theme(legend.position = "top")`.
 Lưu ý dùng `&` thay vì `+` vì chúng ta sửa theme cho biểu đồ patchwork, không phải từng ggplot.
@@ -959,7 +959,7 @@ Nếu bạn muốn tìm hiểu thêm về kết hợp và bố trí biểu đồ
 
 ## Tóm tắt
 
-Trong chương này bạn đã học về thêm nhãn biểu đồ như tiêu đề, phụ đề, comment cũng như sửa nhãn trục mặc định, dùng comment để thêm văn bản hoặc đánh dấu điểm dữ liệu cụ thể, tùy chỉnh scale trục, và thay đổi theme biểu đồ.
+Trong chương này bạn đã học về thêm nhãn biểu đồ như tiêu đề, phụ đề, chú thích cũng như sửa nhãn trục mặc định, dùng chú thích để thêm văn bản hoặc đánh dấu điểm dữ liệu cụ thể, tùy chỉnh scale trục, và thay đổi theme biểu đồ.
 Bạn cũng đã học về kết hợp nhiều biểu đồ trong một đồ họa dùng cả bố cục đơn giản và phức tạp.
 
 Dù bạn đã học cách tạo nhiều loại biểu đồ và tùy chỉnh bằng nhiều kỹ thuật, chúng ta mới chỉ chạm bề mặt những gì bạn có thể tạo với ggplot2.

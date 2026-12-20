@@ -113,7 +113,7 @@ Tuy nhiên, có một vài điều chúng ta có thể muốn xử lý trong t�
     )
     ```
 
-2.  Trong column `favourite_food`, một trong các quan sát là `N/A`, viết tắt của "not available" nhưng hiện tại nó không được nhận diện là `NA` (hãy lưu ý sự khác biệt giữa `N/A` này và tuổi của sinh viên thứ tư trong list).
+2.  Trong column `favourite_food`, một trong các quan sát là `N/A`, viết tắt của "not available" nhưng hiện tại nó không được nhận diện là `NA` (hãy lưu ý sự khác biệt giữa `N/A` này và tuổi của sinh viên thứ tư trong danh sách).
     Bạn có thể chỉ định các string nào nên được nhận diện là `NA` bằng argument `na`.
     Theo mặc định, chỉ `""` (string rỗng, hoặc trong trường hợp đọc từ spreadsheet, một ô trống hoặc ô có công thức `=NA()`) được nhận diện là `NA`.
 
@@ -164,14 +164,14 @@ Tuy nhiên, có một vài điều chúng ta có thể muốn xử lý trong t�
     ```
 
 Chúng ta đã cần nhiều bước và thử-sai để tải dữ liệu đúng định dạng mong muốn, và điều này không có gì bất ngờ.
-Khoa học dữ liệu là một quá trình iterate (iterative), và quá trình iterate này có thể còn tẻ nhạt hơn khi đọc dữ liệu từ spreadsheet so với các tệp dữ liệu hình chữ nhật văn bản thuần túy khác, vì con người thường nhập dữ liệu vào spreadsheet và sử dụng chúng không chỉ để lưu trữ dữ liệu mà còn để chia sẻ và truyền đạt thông tin.
+Khoa học dữ liệu là một quá trình lặp (iterative), và quá trình lặp này có thể còn tẻ nhạt hơn khi đọc dữ liệu từ spreadsheet so với các tệp dữ liệu hình chữ nhật văn bản thuần túy khác, vì con người thường nhập dữ liệu vào spreadsheet và sử dụng chúng không chỉ để lưu trữ dữ liệu mà còn để chia sẻ và truyền đạt thông tin.
 
 Không có cách nào biết chính xác dữ liệu sẽ trông như thế nào cho đến khi bạn tải nó và xem qua.
 Thực ra, có một cách.
 Bạn có thể mở tệp trong Excel và xem trước.
 Nếu bạn định làm vậy, chúng tôi khuyến nghị tạo một bản sao của tệp Excel để mở và duyệt tương tác, trong khi giữ nguyên tệp dữ liệu gốc và đọc vào R từ tệp chưa bị chỉnh sửa.
 Điều này sẽ đảm bảo bạn không vô tình ghi đè bất kỳ thứ gì trong spreadsheet khi kiểm tra nó.
-Bạn cũng đừng ngại làm những gì chúng ta đã làm ở đây: tải dữ liệu, xem qua, điều chỉnh mã, tải lại, và iterate lại cho đến khi bạn hài lòng với kết quả.
+Bạn cũng đừng ngại làm những gì chúng ta đã làm ở đây: tải dữ liệu, xem qua, điều chỉnh mã, tải lại, và lặp lại cho đến khi bạn hài lòng với kết quả.
 
 ### Đọc các trang tính
 
@@ -235,7 +235,7 @@ penguins <- bind_rows(penguins_torgersen, penguins_biscoe, penguins_dream)
 penguins
 ```
 
-Trong @sec-iteration, chúng ta sẽ nói về các cách thực hiện loại tác vụ này mà không cần mã iterate lại.
+Trong @sec-iteration, chúng ta sẽ nói về các cách thực hiện loại tác vụ này mà không cần mã lặp lại.
 
 ### Đọc một phần trang tính
 
@@ -287,7 +287,7 @@ read_excel(deaths_path, range = "A5:F15")
 
 ### Kiểu dữ liệu
 
-Trong tệp CSV, tất cả giá trị đều là string (string).
+Trong tệp CSV, tất cả giá trị đều là string.
 Điều này không thực sự phản ánh đúng dữ liệu, nhưng nó đơn giản: mọi thứ đều là string.
 
 Dữ liệu bên dưới trong spreadsheet Excel phức tạp hơn.
@@ -314,7 +314,7 @@ Quy trình được khuyến nghị là để readxl đoán kiểu column, xác 
 
 Một thách thức khác là khi bạn có một column trong spreadsheet Excel chứa hỗn hợp các kiểu này, ví dụ: một số ô là số, một số là văn bản, một số là ngày.
 Khi nhập dữ liệu vào R, readxl phải đưa ra một số quyết định.
-Trong những trường hợp này, bạn có thể đặt kiểu cho column này thành `"list"`, điều này sẽ tải column dưới dạng list (list) các vector có độ dài 1, trong đó kiểu của mỗi phần tử trong vector được đoán.
+Trong những trường hợp này, bạn có thể đặt kiểu cho column này thành `"list"`, điều này sẽ tải column dưới dạng list các vector có độ dài 1, trong đó kiểu của mỗi phần tử trong vector được đoán.
 
 ::: callout-note
 Đôi khi dữ liệu được lưu trữ theo những cách kỳ lạ hơn, như màu nền của ô, hoặc liệu văn bản có được in đậm hay không.
@@ -325,7 +325,7 @@ Xem <https://nacnudus.github.io/spreadsheet-munging-strategies/> để biết th
 ### Ghi vào Excel {#sec-writing-to-excel}
 
 Hãy tạo một data frame nhỏ mà sau đó chúng ta có thể ghi ra.
-Lưu ý rằng `item` là factor (factor) và `quantity` là số nguyên (integer).
+Lưu ý rằng `item` là factor và `quantity` là số nguyên (integer).
 
 ```{r}
 bake_sale <- tibble(
@@ -575,7 +575,7 @@ penguins_sheet_id <- "1aFu8lnD_g0yjF5O-K6SFgSEWiHPpgvFCF0NY9D6LXnY"
 read_sheet(penguins_sheet_id, sheet = "Torgersen Island")
 ```
 
-Bạn có thể lấy list tất cả các trang tính trong Google Sheet bằng `sheet_names()`:
+Bạn có thể lấy danh sách tất cả các trang tính trong Google Sheet bằng `sheet_names()`:
 
 ```{r}
 sheet_names(penguins_sheet_id)

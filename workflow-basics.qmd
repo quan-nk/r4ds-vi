@@ -62,7 +62,7 @@ Mã có thể rất khó đọc vào một ngày đẹp trời, vì vậy hãych
 ## Chú thích
 
 R sẽ bỏ qua mọi văn bản sau `#` trên dòng đó.
-Điều này cho phép bạn viết **comment** (comment), văn bản được R bỏ qua nhưng được người khác đọc.
+Điều này cho phép bạn viết **comment**, văn bản được R bỏ qua nhưng được người khác đọc.
 Đôi khi chúng tôi sẽ bao gồm comment trong ví dụ để giải thích điều gì đang xảy ra với mã.
 
 Chú thích có thể hữu ích để mô tả ngắn gọn đoạn mã tiếp theo làm gì.
@@ -103,7 +103,7 @@ some.people.use.periods
 And_aFew.People_RENOUNCEconvention
 ```
 
-Chúng ta sẽ quay lại theme đặt tên khi thảo luận về phong cách mã trong @sec-workflow-style.
+Chúng ta sẽ quay lại chủ đề đặt tên khi thảo luận về phong cách mã trong @sec-workflow-style.
 
 Bạn có thể kiểm tra một đối tượng bằng cách gõ tên của nó:
 

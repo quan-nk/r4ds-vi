@@ -43,7 +43,7 @@ Tuy nhiên, như một nguyên tắc chung, nếu dữ liệu là công khai, ph
 Ba yếu tố này quan trọng vì chúng liên quan đến điều khoản và điều kiện của trang web, thông tin nhận dạng cá nhân, và bản quyền, như chúng tôi sẽ thảo luận bên dưới.
 
 [^webscraping-2]: Rõ ràng là chúng tôi không phải luật sư, và đây không phải lời khuyên pháp lý.
-    Nhưng đây là tóm tắt tốt nhất mà chúng tôi có thể đưa ra sau khi đọc rất nhiều về theme này.
+    Nhưng đây là tóm tắt tốt nhất mà chúng tôi có thể đưa ra sau khi đọc rất nhiều về chủ đề này.
 
 Nếu dữ liệu không công khai, không phi cá nhân, hoặc không mang tính thực tế, hoặc bạn đang thu thập dữ liệu cụ thể để kiếm tiền từ nó, bạn sẽ cần trao đổi với một luật sư.
 Trong mọi trường hợp, bạn nên tôn trọng tài nguyên của máy chủ lưu trữ các trang bạn đang thu thập.
@@ -81,8 +81,8 @@ Sau đó nó tiếp tục mô tả các danh mục cụ thể mà nó áp dụng
 Điều này có nghĩa là miễn là bạn giới hạn việc thu thập ở các sự kiện thực tế, bảo hộ bản quyền không áp dụng.
 (Nhưng lưu ý rằng châu Âu có một quyền "[sui generis](https://en.wikipedia.org/wiki/Database_right)" riêng biệt bảo hộ database.)
 
-Như một ví dụ ngắn, ở Hoa Kỳ, list nguyên liệu và hướng dẫn không được bảo hộ bản quyền, vì vậy bản quyền không thể được sử dụng để bảo hộ một công thức nấu ăn.
-Nhưng nếu list công thức đó đi kèm với nội dung văn học mới đáng kể, thì nội dung đó được bảo hộ bản quyền.
+Như một ví dụ ngắn, ở Hoa Kỳ, danh sách nguyên liệu và hướng dẫn không được bảo hộ bản quyền, vì vậy bản quyền không thể được sử dụng để bảo hộ một công thức nấu ăn.
+Nhưng nếu danh sách công thức đó đi kèm với nội dung văn học mới đáng kể, thì nội dung đó được bảo hộ bản quyền.
 Đây là lý do tại sao khi bạn tìm kiếm một công thức nấu ăn trên internet luôn có rất nhiều nội dung trước đó.
 
 Nếu bạn cần thu thập nội dung gốc (như văn bản hoặc hình ảnh), bạn vẫn có thể được bảo hộ theo [học thuyết sử dụng hợp lý (fair use)](https://en.wikipedia.org/wiki/Fair_use).
@@ -439,16 +439,16 @@ tibble(
 
 Chúng tôi đã xử lý thêm một chút cho `released` để có được một biến dễ sử dụng hơn trong phân tích sau này.
 
-### Các phim row đầu IMDB
+### Các phim hàng đầu IMDB
 
-Cho nhiệm vụ tiếp theo, chúng ta sẽ xử lý một thứ khó hơn một chút, trích xuất 250 phim row đầu từ database phim internet (IMDb).
+Cho nhiệm vụ tiếp theo, chúng ta sẽ xử lý một thứ khó hơn một chút, trích xuất 250 phim hàng đầu từ database phim internet (IMDb).
 Vào thời điểm chúng tôi viết chương này, trang trông giống như @fig-scraping-imdb.
 
 ```{r}
 #| label: fig-scraping-imdb
 #| echo: false
 #| fig-cap: | 
-#|   Ảnh chụp màn hình trang web phim row đầu IMDb được chụp vào ngày 05-12-2022.
+#|   Ảnh chụp màn hình trang web phim hàng đầu IMDb được chụp vào ngày 05-12-2022.
 #| fig-alt: |
 #|   Ảnh chụp màn hình hiển thị một bảng với các column "Rank and Title",
 #|   "IMDb Rating", và "Your Rating". 9 phim trong top 250
@@ -542,10 +542,10 @@ Hãy kiểm tra [trang web rvest](http://rvest.tidyverse.org/) để biết thê
 
 Trong chương này, bạn đã tìm hiểu về lý do nên, lý do không nên, và cách thu thập dữ liệu từ các trang web.
 Đầu tiên, bạn đã tìm hiểu về những kiến thức cơ bản của HTML và sử dụng bộ chọn CSS để tham chiếu đến các phần tử cụ thể, sau đó bạn đã tìm hiểu về việc sử dụng package rvest để lấy dữ liệu ra khỏi HTML và đưa vào R.
-Sau đó chúng tôi đã minh họa thu thập dữ liệu web với hai nghiên cứu tình huống: một script đơn giản hơn về thu thập dữ liệu phim StarWars từ trang web của package rvest và một script phức tạp hơn về thu thập 250 phim row đầu từ IMDB.
+Sau đó chúng tôi đã minh họa thu thập dữ liệu web với hai nghiên cứu tình huống: một script đơn giản hơn về thu thập dữ liệu phim StarWars từ trang web của package rvest và một script phức tạp hơn về thu thập 250 phim hàng đầu từ IMDB.
 
 Các chi tiết kỹ thuật của việc thu thập dữ liệu từ web có thể phức tạp, đặc biệt khi xử lý các trang web, tuy nhiên các cân nhắc pháp lý và đạo đức có thể còn phức tạp hơn.
 Điều quan trọng là bạn phải tự tìm hiểu về cả hai điều này trước khi bắt đầu thu thập dữ liệu.
 
 Điều này đưa chúng ta đến cuối phần nhập dữ liệu của cuốn sách, nơi bạn đã học các kỹ thuật để lấy dữ liệu từ nơi nó tồn tại (spreadsheet, database, tệp JSON, và trang web) vào dạng gọn gàng trong R.
-Bây giờ đã đến lúc hướng tầm nhìn sang một theme mới: tận dụng tối đa R như một ngôn ngữ lập trình.
+Bây giờ đã đến lúc hướng tầm nhìn sang một chủ đề mới: tận dụng tối đa R như một ngôn ngữ lập trình.

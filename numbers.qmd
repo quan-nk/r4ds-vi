@@ -146,7 +146,7 @@ Các function này không cần giải thích nhiều vì chúng thực hiện n
 Nhưng chúng ta cần nói ngắn gọn về **quy tắc tái chế (recycling rule)** xác định điều gì xảy ra khi vế trái và vế phải có độ dài khác nhau.
 Điều này quan trọng cho các phép toán như `flights |> mutate(air_time = air_time / 60)` vì có 336.776 số ở bên trái của `/` nhưng chỉ có một số ở bên phải.
 
-R xử lý độ dài không khớp bằng cách **tái chế,** hay iterate lại, vector ngắn hơn.
+R xử lý độ dài không khớp bằng cách **tái chế,** hay lặp lại, vector ngắn hơn.
 Chúng ta có thể thấy điều này hoạt động dễ dàng hơn nếu tạo một số vector bên ngoài data frame:
 
 ```{r}
@@ -274,7 +274,7 @@ round(123.456)
 
 Bạn có thể kiểm soát độ chính xác của việc làm tròn với argument thứ hai, `digits`.
 `round(x, digits)` làm tròn đến `10^-n` gần nhất nên `digits = 2` sẽ làm tròn đến 0,01 gần nhất.
-Định nghĩa này hữu ích vì nó ngụ ý `round(x, -3)` sẽ làm tròn đến row nghìn gần nhất, và đúng là vậy:
+Định nghĩa này hữu ích vì nó ngụ ý `round(x, -3)` sẽ làm tròn đến hàng nghìn gần nhất, và đúng là vậy:
 
 ```{r}
 round(123.456, 2)  # two digits
@@ -289,7 +289,7 @@ Có một điều kỳ lạ với `round()` thoạt nhìn có vẻ ngạc nhiên
 round(c(1.5, 2.5))
 ```
 
-`round()` sử dụng phương pháp gọi là "làm tròn nửa về số chẵn" (round half to even) hay làm tròn kiểu ngân row (Banker's rounding): nếu một số nằm giữa hai số nguyên, nó sẽ được làm tròn đến số nguyên **chẵn**.
+`round()` sử dụng phương pháp gọi là "làm tròn nửa về số chẵn" (round half to even) hay làm tròn kiểu ngân hàng (Banker's rounding): nếu một số nằm giữa hai số nguyên, nó sẽ được làm tròn đến số nguyên **chẵn**.
 Đây là một chiến lược tốt vì nó giữ cho việc làm tròn không bị thiên lệch: một nửa của tất cả các số 0,5 được làm tròn lên, và nửa còn lại được làm tròn xuống.
 
 `round()` đi kèm với `floor()` luôn làm tròn xuống và `ceiling()` luôn làm tròn lên:
@@ -503,7 +503,7 @@ events |> mutate(
 ```
 
 Một cách tiếp cận khác để tạo biến nhóm là `consecutive_id()`, bắt đầu một nhóm mới mỗi khi một trong các argument của nó thay đổi.
-Ví dụ, lấy cảm hứng từ [câu hỏi stackoverflow này](https://stackoverflow.com/questions/27482712), hãy tưởng tượng bạn có một data frame với nhiều giá trị iterate lại:
+Ví dụ, lấy cảm hứng từ [câu hỏi stackoverflow này](https://stackoverflow.com/questions/27482712), hãy tưởng tượng bạn có một data frame với nhiều giá trị lặp lại:
 
 ```{r}
 df <- tibble(
@@ -512,7 +512,7 @@ df <- tibble(
 )
 ```
 
-Nếu bạn muốn giữ row đầu tiên từ mỗi nhóm `x` iterate lại, bạn có thể sử dụng `group_by()`, `consecutive_id()`, và `slice_head()`:
+Nếu bạn muốn giữ row đầu tiên từ mỗi nhóm `x` lặp lại, bạn có thể sử dụng `group_by()`, `consecutive_id()`, và `slice_head()`:
 
 ```{r}
 df |>
@@ -580,7 +580,7 @@ Trung vị trễ luôn nhỏ hơn trung bình trễ vì các chuyến bay đôi 
 #| label: fig-mean-vs-median
 #| fig-cap: |
 #|   Biểu đồ phân tán cho thấy sự khác biệt khi tóm tắt độ trễ khởi hành
-#|   row ngày bằng trung vị thay vì trung bình.
+#|   hàng ngày bằng trung vị thay vì trung bình.
 #| fig-alt: |
 #|   Tất cả các điểm nằm dưới đường 45°, nghĩa là trung vị trễ luôn nhỏ
 #|   hơn trung bình trễ. Hầu hết các điểm tập trung trong một vùng dày đặc
@@ -771,4 +771,4 @@ Bạn cũng đã học được một số phép biến đổi tổng quát hữ
 Cuối cùng, bạn đã đi qua một số thống kê tóm tắt số và thảo luận về một vài thách thức thống kê mà bạn nên cân nhắc.
 
 Trong hai chương tiếp theo, chúng ta sẽ đi sâu vào làm việc với string bằng package stringr.
-Chuỗi ký tự là một theme lớn nên chúng được dành hai chương, một về nền tảng của string và một về regular expression.
+Chuỗi ký tự là một chủ đề lớn nên chúng được dành hai chương, một về nền tảng của string và một về regular expression.

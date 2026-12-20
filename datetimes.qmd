@@ -12,7 +12,7 @@ options(warnPartialMatchArgs = FALSE)
 
 Chương này sẽ hướng dẫn bạn cách làm việc với ngày và giờ trong R.
 Thoạt nhìn, ngày và giờ có vẻ đơn giản.
-Bạn sử dụng chúng row ngày trong cuộc sống, và chúng dường như không gây ra nhiều rắc rối.
+Bạn sử dụng chúng hàng ngày trong cuộc sống, và chúng dường như không gây ra nhiều rắc rối.
 Tuy nhiên, bạn càng tìm hiểu về ngày và giờ, mọi thứ càng trở nên phức tạp hơn!
 
 Để khởi động, hãy nghĩ xem một năm có bao nhiêu ngày, và một ngày có bao nhiêu giờ.
@@ -23,11 +23,11 @@ Số giờ trong một ngày thì ít rõ ràng hơn: hầu hết các ngày có
 [^datetimes-1]: Một năm là năm nhuận nếu chia hết cho 4, trừ khi nó cũng chia hết cho 100, ngoại trừ nếu nó cũng chia hết cho 400.
     Nói cách khác, trong mỗi chu kỳ 400 năm, có 97 năm nhuận.
 
-Ngày và giờ khó xử lý vì chúng phải dung hòa hai hiện tượng vật lý (sự tự quay của Trái Đất và quỹ đạo quay quanh Mặt Trời) với row loạt hiện tượng địa chính trị bao gồm tháng, múi giờ (time zone), và giờ mùa hè (DST).
+Ngày và giờ khó xử lý vì chúng phải dung hòa hai hiện tượng vật lý (sự tự quay của Trái Đất và quỹ đạo quay quanh Mặt Trời) với hàng loạt hiện tượng địa chính trị bao gồm tháng, múi giờ (time zone), và giờ mùa hè (DST).
 Chương này sẽ không dạy bạn mọi chi tiết cuối cùng về ngày và giờ, nhưng sẽ cung cấp cho bạn nền tảng vững chắc về các kỹ năng thực tế giúp bạn giải quyết các thách thức phân tích dữ liệu thường gặp.
 
 Chúng ta sẽ bắt đầu bằng cách hướng dẫn bạn tạo date-time từ nhiều đầu vào khác nhau, và sau khi bạn đã có một date-time, cách trích xuất các thành phần như năm, tháng, và ngày.
-Tiếp theo, chúng ta sẽ đi sâu vào theme phức tạp là làm việc với khoảng thời gian (time span), có nhiều dạng khác nhau tùy thuộc vào mục đích của bạn.
+Tiếp theo, chúng ta sẽ đi sâu vào chủ đề phức tạp là làm việc với khoảng thời gian (time span), có nhiều dạng khác nhau tùy thuộc vào mục đích của bạn.
 Chúng ta sẽ kết thúc với một cuộc thảo luận ngắn về các thách thức bổ sung do múi giờ gây ra.
 
 ### Điều kiện tiên quyết
@@ -73,7 +73,7 @@ now()
 Ngoài ra, các phần tiếp theo mô tả bốn cách bạn thường tạo date/time:
 
 -   Khi đọc file bằng readr.
--   Từ string (string).
+-   Từ string.
 -   Từ các thành phần date-time riêng lẻ.
 -   Từ một đối tượng date/time đã có.
 
@@ -226,8 +226,8 @@ Với dữ liệu này, chúng ta có thể visualization phân phối thời gi
 #| fig.alt: >
 #|   Một đa giác tần suất với thời gian khởi hành (Tháng 1-12 năm 2013) trên trục x
 #|   và số lượng chuyến bay trên trục y (0-1000). Đa giác tần suất
-#|   được chia theo ngày nên bạn thấy string thời gian chuyến bay theo ngày. Mẫu hình
-#|   bị chi phối bởi mẫu hình row tuần; có ít chuyến bay hơn
+#|   được chia theo ngày nên bạn thấy chuỗi thời gian chuyến bay theo ngày. Mẫu hình
+#|   bị chi phối bởi mẫu hình hàng tuần; có ít chuyến bay hơn
 #|   vào cuối tuần. Có vài ngày nổi bật với số chuyến bay ít bất ngờ
 #|   vào đầu tháng 2, đầu tháng 7, cuối tháng 11, và cuối
 #|   tháng 12.
@@ -331,7 +331,7 @@ Chúng ta có thể dùng `wday()` để thấy rằng có nhiều chuyến bay 
 
 ```{r}
 #| fig-alt: |
-#|   Một biểu đồ column với các ngày trong tuần trên trục x và số lượng
+#|   Một biểu đồ cột với các ngày trong tuần trên trục x và số lượng
 #|   chuyến bay trên trục y. Thứ Hai đến Thứ Sáu có số chuyến bay xấp xỉ nhau,
 #|   ~48.000, giảm nhẹ trong suốt tuần.
 #|   Chủ Nhật thấp hơn một chút (~45.000), và Thứ Bảy thấp hơn nhiều
@@ -694,7 +694,7 @@ y2024 / days(1)
 
 ## Múi giờ
 
-Múi giờ là một theme cực kỳ phức tạp do tương tác với các thực thể địa chính trị.
+Múi giờ là một chủ đề cực kỳ phức tạp do tương tác với các thực thể địa chính trị.
 May mắn là chúng ta không cần đào sâu vào mọi chi tiết vì không phải tất cả đều quan trọng cho phân tích dữ liệu, nhưng có một vài thách thức mà chúng ta cần giải quyết trực tiếp.
 
 <!--# https://www.ietf.org/timezones/tzdb-2018a/theory.html -->
@@ -707,7 +707,7 @@ Các múi giờ này sử dụng quy ước đặt tên nhất quán `{khu vực
 Ví dụ: "America/New_York", "Europe/Paris", và "Pacific/Auckland".
 
 Bạn có thể thắc mắc tại sao múi giờ dùng tên thành phố, trong khi thông thường bạn nghĩ múi giờ gắn với một quốc gia hoặc vùng trong quốc gia.
-Đó là vì database IANA phải ghi lại row thập kỷ quy tắc múi giờ.
+Đó là vì database IANA phải ghi lại hàng thập kỷ quy tắc múi giờ.
 Trong suốt nhiều thập kỷ, các quốc gia đổi tên (hoặc tách ra) khá thường xuyên, nhưng tên thành phố có xu hướng giữ nguyên.
 Một vấn đề khác là tên cần phản ánh không chỉ hành vi hiện tại, mà còn toàn bộ lịch sử.
 Ví dụ, có múi giờ cho cả "America/New_York" và "America/Detroit".
@@ -722,7 +722,7 @@ Sys.timezone()
 
 (Nếu R không biết, bạn sẽ nhận được `NA`.)
 
-Và xem list đầy đủ tất cả tên múi giờ với `OlsonNames()`:
+Và xem danh sách đầy đủ tất cả tên múi giờ với `OlsonNames()`:
 
 ```{r}
 length(OlsonNames())

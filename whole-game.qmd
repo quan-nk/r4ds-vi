@@ -8,7 +8,7 @@ source("_common.R")
 
 Mục tiêu của chúng tôi trong phần này của cuốn sách là cung cấp cho bạn cái nhìn tổng quan nhanh về các công cụ chính của khoa học dữ liệu: **nhập**, **sắp xếp**, **biến đổi**, và **visualization dữ liệu**, như trong @fig-ds-whole-game.
 Chúng tôi muốn cho bạn thấy "toàn cảnh" khoa học dữ liệu bằng cách cung cấp đủ kiến thức về tất cả các phần chính để bạn có thể xử lý các tập dữ liệu thực tế, dù đơn giản.
-Các phần sau của cuốn sách sẽ đi sâu hơn vào từng theme này, mở rộng phạm vi các thách thức khoa học dữ liệu mà bạn có thể giải quyết.
+Các phần sau của cuốn sách sẽ đi sâu hơn vào từng chủ đề này, mở rộng phạm vi các thách thức khoa học dữ liệu mà bạn có thể giải quyết.
 
 ```{r}
 #| label: fig-ds-whole-game
@@ -32,7 +32,7 @@ Bốn chương tập trung vào các công cụ khoa học dữ liệu:
 
 -   Chỉ visualization thôi thường là chưa đủ, vì vậy trong @sec-data-transform, bạn sẽ học các động từ chính cho phép bạn chọn các biến quan trọng, lọc các quan sát chính, tạo biến mới, và tính toán tóm tắt.
 
--   Trong @sec-data-tidy, bạn sẽ học về tidy data (tidy data), một cách nhất quán để lưu trữ dữ liệu giúp biến đổi, visualization, và mô hình hóa dễ dàng hơn.
+-   Trong @sec-data-tidy, bạn sẽ học về tidy data, một cách nhất quán để lưu trữ dữ liệu giúp biến đổi, visualization, và mô hình hóa dễ dàng hơn.
     Bạn sẽ học các nguyên tắc cơ bản, và cách đưa dữ liệu vào dạng gọn gàng.
 
 -   Trước khi có thể biến đổi và visualization dữ liệu, bạn cần đưa dữ liệu vào R trước.

@@ -8,7 +8,7 @@ source("_common.R")
 ## Giới thiệu
 
 Chương này sẽ cho bạn thấy cách sử dụng visualization và biến đổi để khám phá dữ liệu một cách có hệ thống, một tác vụ mà các nhà thống kê gọi là phân tích dữ liệu khám phá (exploratory data analysis), hay EDA.
-EDA là một chu trình iterate.
+EDA là một chu trình lặp.
 Bạn:
 
 1.  Đặt câu hỏi về dữ liệu.
@@ -87,12 +87,12 @@ ggplot(diamonds, aes(x = carat)) +
 
 Giờ bạn đã có thể visualization biến thiên, bạn nên tìm gì trong biểu đồ?
 Và nên đặt câu hỏi tiếp theo gì?
-Dưới đây là list các loại thông tin hữu ích nhất cùng câu hỏi tiếp theo.
+Dưới đây là danh sách các loại thông tin hữu ích nhất cùng câu hỏi tiếp theo.
 Chìa khóa là dựa vào sự tò mò (Bạn muốn tìm hiểu thêm gì?) và hoài nghi (Điều này có thể gây nhầm lẫn thế nào?).
 
 ### Giá trị điển hình
 
-Trong biểu đồ column và biểu đồ tần suất, thanh cao hiển thị giá trị phổ biến, thanh thấp hiển thị giá trị hiếm.
+Trong biểu đồ cột và biểu đồ tần suất, thanh cao hiển thị giá trị phổ biến, thanh thấp hiển thị giá trị hiếm.
 Nơi không có thanh cho thấy giá trị không xuất hiện trong dữ liệu.
 Để biến thông tin này thành câu hỏi hữu ích, tìm điều bất ngờ:
 
@@ -199,9 +199,9 @@ Biến `y` đo một trong ba kích thước kim cương, tính bằng mm.
 Chúng ta biết kim cương không thể có chiều rộng 0mm, vì vậy các giá trị này phải sai.
 Bằng EDA, chúng ta đã phát hiện dữ liệu thiếu được mã hóa thành 0, điều không bao giờ tìm thấy nếu chỉ tìm `NA`.
 Chúng ta có thể chọn mã hóa lại thành `NA` để tránh tính toán sai lệch.
-Chúng ta cũng có thể nghi ngờ rằng đo 32mm và 59mm là không hợp lý: kim cương đó dài hơn một inch nhưng không có giá row trăm nghìn đô la!
+Chúng ta cũng có thể nghi ngờ rằng đo 32mm và 59mm là không hợp lý: kim cương đó dài hơn một inch nhưng không có giá hàng trăm nghìn đô la!
 
-Nên iterate lại phân tích có và không có ngoại lệ.
+Nên lặp lại phân tích có và không có ngoại lệ.
 Nếu chúng ít ảnh hưởng đến kết quả, và bạn không tìm được lý do, có thể bỏ qua chúng.
 Tuy nhiên, nếu ảnh hưởng đáng kể, bạn không nên bỏ mà không có lý do.
 Bạn cần tìm nguyên nhân (ví dụ, lỗi nhập liệu) và công bố rằng đã loại bỏ chúng.
@@ -468,7 +468,7 @@ Với biểu đồ lớn hơn, bạn có thể thử package heatmaply, tạo bi
 
 1.  Bạn có thể chia tỷ lệ lại tập dữ liệu đếm ở trên để hiển thị rõ hơn phân phối cut trong color, hoặc color trong cut?
 
-2.  Bạn nhận được hiểu biết gì khác từ biểu đồ column phân đoạn nếu color mapping đến `x` và `cut` mapping đến `fill`?
+2.  Bạn nhận được hiểu biết gì khác từ biểu đồ cột phân đoạn nếu color mapping đến `x` và `cut` mapping đến `fill`?
     Tính số đếm rơi vào mỗi phân đoạn.
 
 3.  Dùng `geom_tile()` cùng dplyr để khám phá độ trễ khởi hành trung bình theo điểm đến và tháng.
@@ -651,6 +651,6 @@ Chúng tôi không thảo luận mô hình hóa trong cuốn sách này vì hi�
 
 Trong chương này bạn đã học nhiều công cụ giúp hiểu biến thiên trong dữ liệu.
 Bạn đã thấy kỹ thuật hoạt động với một biến và với cặp biến.
-Điều này có vẻ hạn chế nếu bạn có row chục hoặc row trăm biến, nhưng chúng là nền tảng cho tất cả kỹ thuật khác.
+Điều này có vẻ hạn chế nếu bạn có hàng chục hoặc hàng trăm biến, nhưng chúng là nền tảng cho tất cả kỹ thuật khác.
 
 Trong chương tiếp theo, chúng ta sẽ tập trung vào công cụ để truyền đạt kết quả.

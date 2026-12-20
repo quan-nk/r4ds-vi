@@ -8,7 +8,7 @@ source("_common.R")
 ## Giới thiệu
 
 Quarto cung cấp một khung soạn thảo thống nhất cho khoa học dữ liệu, kết hợp mã nguồn, kết quả và phần trình bày văn bản của bạn.
-Tài liệu Quarto hoàn toàn có thể tái tạo (reproducible) và hỗ trợ row chục định dạng đầu ra, như PDF, tệp Word, bài thuyết trình, và nhiều hơn nữa.
+Tài liệu Quarto hoàn toàn có thể tái tạo (reproducible) và hỗ trợ hàng chục định dạng đầu ra, như PDF, tệp Word, bài thuyết trình, và nhiều hơn nữa.
 
 Tệp Quarto được thiết kế để sử dụng theo ba cách:
 
@@ -152,7 +152,7 @@ Các phần tiếp theo sẽ đi sâu vào ba thành phần của tài liệu Qu
 
 Trình soạn thảo trực quan (Visual editor) trong RStudio cung cấp giao diện [WYSIWYM](https://en.wikipedia.org/wiki/WYSIWYM) để soạn thảo tài liệu Quarto.
 Bên dưới, văn bản trong tài liệu Quarto (tệp `.qmd`) được viết bằng Markdown, một tập hợp quy ước nhẹ để định dạng tệp văn bản thuần.
-Trên thực tế, Quarto sử dụng Pandoc markdown (một phiên bản mở rộng hơi của Markdown mà Quarto hiểu được), bao gồm bảng, trích dẫn, tham chiếu chéo, comment cuối trang, div/span, list định nghĩa, thuộc tính, HTML/TeX thô, và nhiều hơn nữa cũng như hỗ trợ thực thi các ô mã và xem kết quả đầu ra ngay trong dòng.
+Trên thực tế, Quarto sử dụng Pandoc markdown (một phiên bản mở rộng hơi của Markdown mà Quarto hiểu được), bao gồm bảng, trích dẫn, tham chiếu chéo, chú thích cuối trang, div/span, list định nghĩa, thuộc tính, HTML/TeX thô, và nhiều hơn nữa cũng như hỗ trợ thực thi các ô mã và xem kết quả đầu ra ngay trong dòng.
 Mặc dù Markdown được thiết kế để dễ đọc và viết, như bạn sẽ thấy trong @sec-source-editor, nó vẫn yêu cầu học cú pháp mới.
 Do đó, nếu bạn mới làm quen với tài liệu tính toán như tệp `.qmd` nhưng có kinh nghiệm sử dụng các công cụ như Google Docs hay MS Word, cách dễ nhất để bắt đầu với Quarto trong RStudio là trình soạn thảo trực quan.
 
@@ -182,7 +182,7 @@ knitr::include_graphics("quarto/quarto-visual-editor.png")
 
 Việc chèn hình ảnh và tùy chỉnh cách hiển thị chúng cũng được hỗ trợ bởi trình soạn thảo trực quan.
 Bạn có thể dán hình ảnh từ clipboard trực tiếp vào trình soạn thảo trực quan (và RStudio sẽ đặt một bản sao của hình ảnh đó trong thư mục dự án và liên kết đến nó) hoặc bạn có thể sử dụng menu Insert \> Figure / Image của trình soạn thảo trực quan để duyệt đến hình ảnh bạn muốn chèn hoặc dán URL của nó.
-Ngoài ra, sử dụng cùng menu đó, bạn có thể thay đổi kích thước hình ảnh cũng như thêm comment, văn bản thay thế, và liên kết.
+Ngoài ra, sử dụng cùng menu đó, bạn có thể thay đổi kích thước hình ảnh cũng như thêm chú thích, văn bản thay thế, và liên kết.
 
 Trình soạn thảo trực quan có nhiều tính năng khác mà chúng tôi chưa liệt kê ở đây mà bạn có thể thấy hữu ích khi tích lũy kinh nghiệm soạn thảo với nó.
 
@@ -193,7 +193,7 @@ Quan trọng nhất, mặc dù trình soạn thảo trực quan hiển thị n�
 1.  Tạo lại tài liệu trong @fig-visual-editor bằng trình soạn thảo trực quan.
 2.  Sử dụng trình soạn thảo trực quan, chèn một khối mã bằng menu Insert và sau đó công cụ insert anything.
 3.  Sử dụng trình soạn thảo trực quan, tìm hiểu cách:
-    a.  Thêm comment cuối trang.
+    a.  Thêm chú thích cuối trang.
     b.  Thêm đường kẻ ngang.
     c.  Thêm khối trích dẫn.
 4.  Trong trình soạn thảo trực quan, vào Insert \> Citation và chèn một trích dẫn cho bài báo có tiêu đề [Welcome to the Tidyverse](https://joss.theoj.org/papers/10.21105/joss.01686) sử dụng DOI (mã định danh đối tượng số) của nó, là [10.21105/joss.01686](https://doi.org/10.21105/joss.01686). Biên dịch tài liệu và quan sát cách tham chiếu hiển thị trong tài liệu. Bạn quan sát thấy thay đổi gì trong YAML của tài liệu?
@@ -225,7 +225,7 @@ Nếu bạn quên, bạn có thể truy cập bảng tham khảo nhanh tiện d�
 
 2.  Sử dụng trình soạn thảo mã nguồn và bảng tham khảo nhanh Markdown, tìm hiểu cách:
 
-    a.  Thêm comment cuối trang.
+    a.  Thêm chú thích cuối trang.
     b.  Thêm đường kẻ ngang.
     c.  Thêm khối trích dẫn.
 
@@ -294,7 +294,7 @@ Chúng tôi khuyên sử dụng dấu gạch ngang (`-`) để phân tách các 
 Bạn thường được tự do đặt tên khối mã theo ý muốn, nhưng có một tên khối mã mang hành vi đặc biệt: `setup`.
 Khi bạn ở chế độ notebook, khối mã có tên setup sẽ được chạy tự động một lần, trước bất kỳ mã nào khác được chạy.
 
-Ngoài ra, nhãn khối mã không thể bị trùng iterate.
+Ngoài ra, nhãn khối mã không thể bị trùng lặp.
 Mỗi nhãn khối mã phải là duy nhất.
 
 ### Tùy chọn khối mã
@@ -302,7 +302,7 @@ Mỗi nhãn khối mã phải là duy nhất.
 Kết quả đầu ra của khối mã có thể được tùy chỉnh bằng các **tùy chọn** (option), các trường được cung cấp cho phần đầu khối mã.
 Knitr cung cấp gần 60 tùy chọn mà bạn có thể sử dụng để tùy chỉnh các khối mã của mình.
 Ở đây chúng tôi sẽ đề cập đến các tùy chọn khối mã quan trọng nhất mà bạn sẽ sử dụng thường xuyên.
-Bạn có thể xem list đầy đủ tại [https://yihui.org/knitr/options](https://yihui.org/knitr/options/){.uri}.
+Bạn có thể xem danh sách đầy đủ tại [https://yihui.org/knitr/options](https://yihui.org/knitr/options/){.uri}.
 
 Tập hợp tùy chọn quan trọng nhất kiểm soát liệu khối mã của bạn có được thực thi hay không và kết quả nào được chèn vào báo cáo hoàn chỉnh:
 
@@ -417,7 +417,7 @@ comma(.12358124331)
 Hình ảnh trong tài liệu Quarto có thể được nhúng (ví dụ, tệp PNG hoặc JPEG) hoặc được tạo ra từ kết quả của một khối mã.
 
 Để nhúng hình ảnh từ tệp bên ngoài, bạn có thể sử dụng menu Insert trong trình soạn thảo trực quan của RStudio và chọn Figure / Image.
-Thao tác này sẽ mở ra một menu nơi bạn có thể duyệt đến hình ảnh bạn muốn chèn cũng như thêm văn bản thay thế hoặc comment và điều chỉnh kích thước.
+Thao tác này sẽ mở ra một menu nơi bạn có thể duyệt đến hình ảnh bạn muốn chèn cũng như thêm văn bản thay thế hoặc chú thích và điều chỉnh kích thước.
 Trong trình soạn thảo trực quan, bạn cũng có thể đơn giản dán hình ảnh từ clipboard vào tài liệu và RStudio sẽ đặt một bản sao của hình ảnh đó trong thư mục dự án của bạn.
 
 Nếu bạn bao gồm một khối mã tạo ra hình ảnh (ví dụ, chứa lệnh gọi `ggplot()`), hình ảnh kết quả sẽ tự động được bao gồm trong tài liệu Quarto của bạn.
@@ -489,7 +489,7 @@ plot
 Nếu bạn muốn đảm bảo cỡ chữ nhất quán trên tất cả hình ảnh, mỗi khi bạn đặt `out-width`, bạn cũng cần điều chỉnh `fig-width` để duy trì cùng tỷ lệ với `out-width` mặc định.
 Ví dụ, nếu `fig-width` mặc định là 6 và `out-width` là "70%", khi bạn đặt `out-width: "50%"` bạn sẽ cần đặt `fig-width` thành 4.3 (6 \* 0.5 / 0.7).
 
-Kích thước và tỷ lệ hình ảnh vừa là nghệ thuật vừa là khoa học và việc đạt được kết quả đúng có thể yêu cầu phương pháp thử-và-sai iterate đi iterate lại.
+Kích thước và tỷ lệ hình ảnh vừa là nghệ thuật vừa là khoa học và việc đạt được kết quả đúng có thể yêu cầu phương pháp thử-và-sai lặp đi lặp lại.
 Bạn có thể tìm hiểu thêm về kích thước hình ảnh trong [bài viết blog về kiểm soát tỷ lệ biểu đồ](https://www.tidyverse.org/blog/2020/08/taking-control-of-plot-scaling/).
 
 ### Các tùy chọn quan trọng khác
@@ -497,12 +497,12 @@ Bạn có thể tìm hiểu thêm về kích thước hình ảnh trong [bài vi
 Khi kết hợp mã và văn bản, như trong cuốn sách này, bạn có thể đặt `fig-show: hold` để biểu đồ được hiển thị sau mã.
 Điều này có tác dụng phụ tốt là buộc bạn chia nhỏ các khối mã lớn với phần giải thích của chúng.
 
-Để thêm comment cho biểu đồ, sử dụng `fig-cap`.
+Để thêm chú thích cho biểu đồ, sử dụng `fig-cap`.
 Trong Quarto, điều này sẽ thay đổi hình ảnh từ dạng nội tuyến sang dạng "nổi" (floating).
 
 Nếu bạn đang tạo đầu ra PDF, loại đồ họa mặc định là PDF.
 Đây là mặc định tốt vì PDF là đồ họa vector chất lượng cao.
-Tuy nhiên, chúng có thể tạo ra các biểu đồ rất lớn và chậm nếu bạn hiển thị row nghìn điểm.
+Tuy nhiên, chúng có thể tạo ra các biểu đồ rất lớn và chậm nếu bạn hiển thị hàng nghìn điểm.
 Trong trường hợp đó, đặt `fig-format: "png"` để buộc sử dụng PNG.
 Chúng có chất lượng hơi thấp hơn, nhưng sẽ nhỏ gọn hơn nhiều.
 
@@ -511,8 +511,8 @@ Nhãn khối mã được sử dụng để tạo tên tệp của đồ họa t
 
 ### Bài tập
 
-1.  Mở `diamond-sizes.qmd` trong trình soạn thảo trực quan, tìm một hình ảnh viên kim cương, sao chép nó, và dán vào tài liệu. Nhấp đúp vào hình ảnh và thêm comment. Thay đổi kích thước hình ảnh và biên dịch tài liệu. Quan sát cách hình ảnh được lưu trong thư mục làm việc hiện tại.
-2.  Chỉnh sửa nhãn của khối mã trong `diamond-sizes.qmd` tạo ra biểu đồ để bắt đầu bằng tiền tố `fig-` và thêm comment cho hình ảnh bằng tùy chọn khối mã `fig-cap`. Sau đó, chỉnh sửa văn bản phía trên khối mã để thêm tham chiếu chéo đến hình ảnh bằng Insert \> Cross Reference.
+1.  Mở `diamond-sizes.qmd` trong trình soạn thảo trực quan, tìm một hình ảnh viên kim cương, sao chép nó, và dán vào tài liệu. Nhấp đúp vào hình ảnh và thêm chú thích. Thay đổi kích thước hình ảnh và biên dịch tài liệu. Quan sát cách hình ảnh được lưu trong thư mục làm việc hiện tại.
+2.  Chỉnh sửa nhãn của khối mã trong `diamond-sizes.qmd` tạo ra biểu đồ để bắt đầu bằng tiền tố `fig-` và thêm chú thích cho hình ảnh bằng tùy chọn khối mã `fig-cap`. Sau đó, chỉnh sửa văn bản phía trên khối mã để thêm tham chiếu chéo đến hình ảnh bằng Insert \> Cross Reference.
 3.  Thay đổi kích thước hình ảnh bằng các tùy chọn khối mã sau, từng cái một, biên dịch tài liệu và mô tả hình ảnh thay đổi như thế nào.
     a.  `fig-width: 10`
 
@@ -551,7 +551,7 @@ Mỗi package cung cấp một bộ công cụ để trả về bảng đã đ�
 
 1.  Mở `diamond-sizes.qmd` trong trình soạn thảo trực quan, chèn một khối mã, và thêm một bảng bằng `knitr::kable()` hiển thị 5 row đầu tiên của data frame `diamonds`.
 2.  Hiển thị cùng bảng đó bằng `gt::gt()` thay thế.
-3.  Thêm nhãn khối mã bắt đầu bằng tiền tố `tbl-` và thêm comment cho bảng bằng tùy chọn khối mã `tbl-cap`. Sau đó, chỉnh sửa văn bản phía trên khối mã để thêm tham chiếu chéo đến bảng bằng Insert \> Cross Reference.
+3.  Thêm nhãn khối mã bắt đầu bằng tiền tố `tbl-` và thêm chú thích cho bảng bằng tùy chọn khối mã `tbl-cap`. Sau đó, chỉnh sửa văn bản phía trên khối mã để thêm tham chiếu chéo đến bảng bằng Insert \> Cross Reference.
 
 ## Bộ nhớ đệm {#sec-caching}
 
@@ -648,7 +648,7 @@ Khi chiến lược bộ nhớ đệm của bạn ngày càng phức tạp hơn,
 Khắc phục sự cố cho tài liệu Quarto có thể khó khăn vì bạn không còn ở trong environment R tương tác, và bạn sẽ cần học một số mẹo mới.
 Ngoài ra, lỗi có thể do vấn đề với chính tài liệu Quarto hoặc do mã R trong tài liệu Quarto.
 
-Một lỗi phổ biến trong tài liệu có khối mã là nhãn khối mã bị trùng iterate, đặc biệt hay gặp nếu workflow của bạn liên quan đến việc sao chép và dán khối mã.
+Một lỗi phổ biến trong tài liệu có khối mã là nhãn khối mã bị trùng lặp, đặc biệt hay gặp nếu workflow của bạn liên quan đến việc sao chép và dán khối mã.
 Để giải quyết vấn đề này, tất cả những gì bạn cần làm là thay đổi một trong các nhãn bị trùng.
 
 Nếu lỗi do mã R trong tài liệu, điều đầu tiên bạn nên luôn thử là tái tạo vấn đề trong một phiên tương tác.
@@ -690,7 +690,7 @@ Tệp kết quả sẽ hoàn toàn độc lập, không cần tệp bên ngoài 
 
 Tài liệu Quarto có thể bao gồm một hoặc nhiều parameter (parameter) mà giá trị của chúng có thể được đặt khi bạn biên dịch báo cáo.
 Tham số hữu ích khi bạn muốn biên dịch lại cùng một báo cáo với các giá trị khác nhau cho các đầu vào chính.
-Ví dụ, bạn có thể đang tạo báo cáo bán row theo chi nhánh, kết quả thi theo sinh viên, hoặc tóm tắt nhân khẩu học theo quốc gia.
+Ví dụ, bạn có thể đang tạo báo cáo bán hàng theo chi nhánh, kết quả thi theo sinh viên, hoặc tóm tắt nhân khẩu học theo quốc gia.
 Để khai báo một hoặc nhiều parameter, sử dụng trường `params`.
 
 Ví dụ này sử dụng parameter `my_class` để xác định lớp xe nào sẽ hiển thị:
@@ -840,7 +840,7 @@ Mặc dù phần giới thiệu này đủ để giúp bạn bắt đầu với 
 Quarto vẫn còn tương đối mới, và vẫn đang phát triển nhanh chóng.
 Nơi tốt nhất để cập nhật các tính năng mới là trang web chính thức của Quarto: [https://quarto.org](https://quarto.org/){.uri}.
 
-Có hai theme quan trọng mà chúng tôi chưa đề cập ở đây: cộng tác và chi tiết truyền đạt chính xác ý tưởng đến người khác.
+Có hai chủ đề quan trọng mà chúng tôi chưa đề cập ở đây: cộng tác và chi tiết truyền đạt chính xác ý tưởng đến người khác.
 Cộng tác là một phần quan trọng của khoa học dữ liệu hiện đại, và bạn có thể làm cuộc sống dễ dàng hơn nhiều bằng cách sử dụng các công cụ quản lý phiên bản, như Git và GitHub.
 Chúng tôi khuyên đọc "Happy Git with R", một giới thiệu thân thiện về Git và GitHub dành cho người dùng R, bởi Jenny Bryan.
 Cuốn sách có sẵn miễn phí trực tuyến: <https://happygitwithr.com>.

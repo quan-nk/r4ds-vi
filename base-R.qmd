@@ -12,14 +12,14 @@ Những công cụ này đặc biệt hữu ích khi bạn lập trình nhiều 
 
 Đây là lúc thích hợp để nhắc bạn rằng tidyverse không phải là cách duy nhất để giải quyết các bài toán khoa học dữ liệu (data science).
 Chúng tôi dạy tidyverse trong cuốn sách này vì các package tidyverse chia sẻ chung triết lý thiết kế, tăng tính nhất quán giữa các function, và khiến mỗi function hay package mới dễ học dễ dùng hơn một chút.
-Không thể dùng tidyverse mà không dùng base R, nên thực ra chúng tôi đã dạy bạn **rất nhiều** function base R: từ `library()` để tải package, đến `sum()` và `mean()` để tóm tắt số, đến kiểu dữ liệu factor (factor), ngày tháng (date), và POSIXct, và tất nhiên là tất cả các toán tử cơ bản như `+`, `-`, `/`, `*`, `|`, `&`, và `!`.
+Không thể dùng tidyverse mà không dùng base R, nên thực ra chúng tôi đã dạy bạn **rất nhiều** function base R: từ `library()` để tải package, đến `sum()` và `mean()` để tóm tắt số, đến kiểu dữ liệu factor, ngày tháng (date), và POSIXct, và tất nhiên là tất cả các toán tử cơ bản như `+`, `-`, `/`, `*`, `|`, `&`, và `!`.
 Điều mà chúng tôi chưa tập trung cho đến giờ là workflow với base R, nên chúng tôi sẽ giới thiệu một số workflow trong chương này.
 
 Sau khi đọc cuốn sách này, bạn sẽ học các cách tiếp cận khác cho cùng những bài toán đó bằng base R, data.table, và các package khác.
 Chắc chắn bạn sẽ gặp các cách tiếp cận khác này khi bạn bắt đầu đọc mã R do người khác viết, đặc biệt nếu bạn đang dùng Stack Overflow.
 Việc viết mã kết hợp nhiều cách tiếp cận là hoàn toàn bình thường, và đừng để ai nói khác với bạn!
 
-Trong chương này, chúng tôi sẽ tập trung vào bốn theme lớn: lấy tập con (subsetting) bằng `[`, lấy tập con bằng `[[` và `$`, họ function apply, và loop `for`.
+Trong chương này, chúng tôi sẽ tập trung vào bốn chủ đề lớn: lấy tập con (subsetting) bằng `[`, lấy tập con bằng `[[` và `$`, họ function apply, và loop `for`.
 Để kết thúc, chúng tôi sẽ giới thiệu ngắn gọn hai function vẽ biểu đồ thiết yếu.
 
 ### Điều kiện tiên quyết
@@ -50,7 +50,7 @@ Có năm loại chính mà bạn có thể dùng để lấy tập con vector, t
     x[c(3, 2, 5)]
     ```
 
-    Bằng cách iterate lại một vị trí, bạn thực ra có thể tạo đầu ra dài hơn đầu vào, khiến thuật ngữ "lấy tập con" hơi không chính xác.
+    Bằng cách lặp lại một vị trí, bạn thực ra có thể tạo đầu ra dài hơn đầu vào, khiến thuật ngữ "lấy tập con" hơi không chính xác.
 
     ```{r}
     x[c(1, 1, 5, 5, 5, 2)]
@@ -87,7 +87,7 @@ Có năm loại chính mà bạn có thể dùng để lấy tập con vector, t
     x[c("xyz", "def")]
     ```
 
-    Tương tự như lấy tập con bằng số nguyên dương, bạn có thể dùng vector ký tự để iterate lại các phần tử riêng lẻ.
+    Tương tự như lấy tập con bằng số nguyên dương, bạn có thể dùng vector ký tự để lặp lại các phần tử riêng lẻ.
 
 5.  **Không có gì**.
     Loại lấy tập con cuối cùng là không có gì, `x[]`, trả về toàn bộ `x`.
@@ -146,7 +146,7 @@ df1[, "x" , drop = FALSE]
 
 Một số verb dplyr là trường hợp đặc biệt của `[`:
 
--   `filter()` tương đương với lấy tập con các row bằng vector logic, chú ý loại trừ missing value (missing value):
+-   `filter()` tương đương với lấy tập con các row bằng vector logic, chú ý loại trừ missing value:
 
     ```{r}
     #| results: false
@@ -217,7 +217,7 @@ Function này là nguồn cảm hứng cho phần lớn cú pháp của dplyr.
 ## Chọn một phần tử bằng `$` và `[[` {#sec-subset-one}
 
 `[`, chọn nhiều phần tử, đi cùng với `[[` và `$`, trích xuất một phần tử duy nhất.
-Trong phần này, chúng tôi sẽ cho bạn thấy cách dùng `[[` và `$` để rút column ra khỏi data frame, thảo luận thêm một vài điểm khác biệt giữa `data.frame` và tibble, và nhấn mạnh một số khác biệt quan trọng giữa `[` và `[[` khi dùng với list (list).
+Trong phần này, chúng tôi sẽ cho bạn thấy cách dùng `[[` và `$` để rút column ra khỏi data frame, thảo luận thêm một vài điểm khác biệt giữa `data.frame` và tibble, và nhấn mạnh một số khác biệt quan trọng giữa `[` và `[[` khi dùng với list.
 
 ### Khung dữ liệu
 
@@ -419,10 +419,10 @@ Thành viên cuối cùng của họ apply là chính function `apply()`, hoạt
 Đặc biệt, hãy cẩn thận với `apply(df, 2, something)`, đây là cách chậm và có thể nguy hiểm để làm `lapply(df, something)`.
 Điều này hiếm khi xảy ra trong khoa học dữ liệu vì chúng ta thường làm việc với data frame chứ không phải ma trận.
 
-## Vòng iterate `for`
+## Loop `for`
 
-Vòng iterate `for` là khối xây dựng cơ bản của phép iterate mà cả họ apply và map đều sử dụng ở bên dưới.
-Vòng iterate `for` là công cụ mạnh mẽ và đa năng, quan trọng để học khi bạn trở thành lập trình viên R có kinh nghiệm hơn.
+Loop `for` là khối xây dựng cơ bản của phép iterate mà cả họ apply và map đều sử dụng ở bên dưới.
+Loop `for` là công cụ mạnh mẽ và đa năng, quan trọng để học khi bạn trở thành lập trình viên R có kinh nghiệm hơn.
 Cấu trúc cơ bản của loop `for` trông như thế này:
 
 ```{r}

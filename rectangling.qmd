@@ -10,9 +10,9 @@ source("_common.R")
 Trong chương này, bạn sẽ học nghệ thuật **chuyển đổi thành dạng bảng (rectangling)**: lấy dữ liệu vốn có cấu trúc phân cấp (hierarchical), hay dạng cây, và chuyển đổi nó thành data frame hình chữ nhật gồm các row và column.
 Điều này quan trọng vì dữ liệu phân cấp phổ biến đến đáng ngạc nhiên, đặc biệt khi làm việc với dữ liệu đến từ web.
 
-Để học về rectangling, trước tiên bạn cần tìm hiểu về list (list), cấu trúc dữ liệu giúp dữ liệu phân cấp trở nên khả thi.
+Để học về rectangling, trước tiên bạn cần tìm hiểu về list, cấu trúc dữ liệu giúp dữ liệu phân cấp trở nên khả thi.
 Sau đó bạn sẽ tìm hiểu về hai function quan trọng của tidyr: `tidyr::unnest_longer()` và `tidyr::unnest_wider()`.
-Tiếp theo, chúng tôi sẽ cho bạn xem một vài nghiên cứu tình huống, áp dụng những function đơn giản này iterate đi iterate lại để giải quyết các bài toán thực tế.
+Tiếp theo, chúng tôi sẽ cho bạn xem một vài nghiên cứu tình huống, áp dụng những function đơn giản này lặp đi lặp lại để giải quyết các bài toán thực tế.
 Cuối cùng, chúng tôi sẽ nói về JSON, nguồn phổ biến nhất của các tập dữ liệu phân cấp và định dạng thông dụng để trao đổi dữ liệu trên web.
 
 ### Điều kiện tiên quyết
@@ -30,9 +30,9 @@ library(jsonlite)
 
 ## Danh sách
 
-Cho đến nay bạn đã làm việc với các data frame chứa các vector đơn giản như số nguyên (integer), số thực, ký tự, ngày giờ, và factor (factor).
+Cho đến nay bạn đã làm việc với các data frame chứa các vector đơn giản như số nguyên (integer), số thực, ký tự, ngày giờ, và factor.
 Những vector này đơn giản vì chúng đồng nhất: mọi phần tử đều cùng kiểu dữ liệu.
-Nếu bạn muốn lưu trữ các phần tử có kiểu khác nhau trong cùng một vector, bạn sẽ cần một **list (list)**, được tạo bằng `list()`:
+Nếu bạn muốn lưu trữ các phần tử có kiểu khác nhau trong cùng một vector, bạn sẽ cần một **list**, được tạo bằng `list()`:
 
 ```{r}
 x1 <- list(1:4, "a", TRUE)
@@ -120,7 +120,7 @@ knitr::include_graphics("screenshots/View-2.png", dpi = 220)
 ```{r}
 #| label: fig-view-expand-2
 #| fig.cap: >
-#|   Bạn có thể iterate lại thao tác này bao nhiêu lần tùy ý để đến được
+#|   Bạn có thể lặp lại thao tác này bao nhiêu lần tùy ý để đến được
 #|   dữ liệu bạn quan tâm. Lưu ý góc dưới bên trái: nếu bạn nhấp vào
 #|   một phần tử của list, RStudio sẽ cho bạn mã trích xuất con
 #|   cần thiết để truy cập nó, trong trường hợp này là `x5[[2]][[2]][[2]]`.
@@ -136,7 +136,7 @@ knitr::include_graphics("screenshots/View-3.png", dpi = 220)
 
 Danh sách cũng có thể nằm bên trong một tibble, nơi chúng ta gọi chúng là column list (list-column).
 Cột list hữu ích vì chúng cho phép bạn đặt các đối tượng vào tibble mà thông thường không thuộc về đó.
-Cụ thể, column list được sử dụng rất nhiều trong hệ sinh thái [tidymodels](https://www.tidymodels.org), vì chúng cho phép bạn lưu trữ những thứ như kết quả mô hình hoặc các mẫu iterate lại trong một data frame.
+Cụ thể, column list được sử dụng rất nhiều trong hệ sinh thái [tidymodels](https://www.tidymodels.org), vì chúng cho phép bạn lưu trữ những thứ như kết quả mô hình hoặc các mẫu lặp lại trong một data frame.
 
 Đây là một ví dụ đơn giản về column list:
 
@@ -571,7 +571,7 @@ Nếu các nghiên cứu tình huống này đã kích thích sự tò mò của
 1.  Ước lượng sơ bộ thời điểm `gh_repos` được tạo.
     Tại sao bạn chỉ có thể ước lượng sơ bộ ngày?
 
-2.  Cột `owner` của `gh_repos` chứa rất nhiều thông tin trùng iterate vì mỗi chủ sở hữu có thể có nhiều kho lưu trữ.
+2.  Cột `owner` của `gh_repos` chứa rất nhiều thông tin trùng lặp vì mỗi chủ sở hữu có thể có nhiều kho lưu trữ.
     Bạn có thể xây dựng một data frame `owners` chứa một row cho mỗi chủ sở hữu không?
     (Gợi ý: `distinct()` có hoạt động với `list-cols` không?)
 
@@ -737,8 +737,8 @@ df |>
 
 Trong chương này, bạn đã học list là gì, cách tạo chúng từ tệp JSON, và cách chuyển chúng thành data frame hình chữ nhật.
 Đáng ngạc nhiên là chúng ta chỉ cần hai function mới: `unnest_longer()` để đặt các phần tử list vào row và `unnest_wider()` để đặt các phần tử list vào column.
-Không quan trọng column list lồng sâu đến mức nào; tất cả những gì bạn cần làm là gọi iterate đi iterate lại hai function này.
+Không quan trọng column list lồng sâu đến mức nào; tất cả những gì bạn cần làm là gọi lặp đi lặp lại hai function này.
 
 JSON là định dạng dữ liệu phổ biến nhất được trả về bởi các web API.
 Điều gì xảy ra nếu trang web không có API, nhưng bạn có thể thấy dữ liệu mình muốn trên trang web?
-Đó là theme của chương tiếp theo: thu thập dữ liệu web (web scraping), trích xuất dữ liệu từ các trang web HTML.
+Đó là chủ đề của chương tiếp theo: thu thập dữ liệu web (web scraping), trích xuất dữ liệu từ các trang web HTML.

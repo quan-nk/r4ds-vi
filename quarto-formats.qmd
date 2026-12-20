@@ -36,7 +36,7 @@ Có hai cách để thiết lập định dạng đầu ra của một tài li�
 ## Tùy chọn đầu ra
 
 Quarto cung cấp nhiều định dạng đầu ra khác nhau.
-Bạn có thể tìm list đầy đủ tại <https://quarto.org/docs/output-formats/all-formats.html>.
+Bạn có thể tìm danh sách đầy đủ tại <https://quarto.org/docs/output-formats/all-formats.html>.
 Nhiều định dạng chia sẻ một số tùy chọn đầu ra chung (ví dụ: `toc: true` để thêm mục lục), nhưng một số tùy chọn khác chỉ dành riêng cho từng định dạng (ví dụ: `code-fold: true` thu gọn các khối mã (code chunk) vào thẻ `<details>` cho đầu ra HTML để người dùng có thể hiển thị khi cần, tùy chọn này không áp dụng được cho tài liệu PDF hay Word).
 
 Để ghi đè các tùy chọn mặc định, bạn cần sử dụng trường `format` mở rộng.
@@ -146,7 +146,7 @@ Tất cả chi tiết được đóng gói bên trong package, nên bạn không
 
 Có nhiều package cung cấp htmlwidgets, bao gồm:
 
--   [**dygraphs**](https://rstudio.github.io/dygraphs) cho visualization string thời gian tương tác.
+-   [**dygraphs**](https://rstudio.github.io/dygraphs) cho visualization chuỗi thời gian tương tác.
 
 -   [**DT**](https://rstudio.github.io/DT/) cho bảng tương tác.
 
@@ -154,7 +154,7 @@ Có nhiều package cung cấp htmlwidgets, bao gồm:
 
 -   [**DiagrammeR**](https://rich-iannone.github.io/DiagrammeR) cho sơ đồ (như lưu đồ và sơ đồ nút-liên kết đơn giản).
 
-Để tìm hiểu thêm về htmlwidgets và xem list đầy đủ các package cung cấp chúng, hãy truy cập <https://www.htmlwidgets.org>.
+Để tìm hiểu thêm về htmlwidgets và xem danh sách đầy đủ các package cung cấp chúng, hãy truy cập <https://www.htmlwidgets.org>.
 
 ### Shiny
 
@@ -249,7 +249,7 @@ Quarto còn cung cấp thêm nhiều định dạng đầu ra nữa:
 
 -   Bạn có thể xuất tài liệu Quarto sang Jupyter Notebooks với `format: ipynb`: <https://quarto.org/docs/reference/formats/ipynb.html>.
 
-Xem <https://quarto.org/docs/output-formats/all-formats.html> để biết list thêm nhiều định dạng khác.
+Xem <https://quarto.org/docs/output-formats/all-formats.html> để biết danh sách thêm nhiều định dạng khác.
 
 ## Tóm tắt
 
@@ -264,8 +264,8 @@ Trong chương này chúng tôi đã giới thiệu cho bạn nhiều tùy chọ
 
 -   Chúng tôi chưa tự mình tham gia, nhưng đã nghe nhiều điều tốt về khóa học trực tuyến về diễn thuyết trước công chúng của Matt McGarrity: <https://www.coursera.org/learn/public-speaking>.
 
--   Nếu bạn tạo nhiều console (dashboard), hãy chắc chắn đọc [*Information Dashboard Design: The Effective Visual Communication of Data*](https://www.amazon.com/Information-Dashboard-Design-Effective-Communication/dp/0596100167) của Stephen Few.
-    Cuốn sách sẽ giúp bạn tạo các console thực sự hữu ích, không chỉ đẹp mắt.
+-   Nếu bạn tạo nhiều bảng điều khiển (dashboard), hãy chắc chắn đọc [*Information Dashboard Design: The Effective Visual Communication of Data*](https://www.amazon.com/Information-Dashboard-Design-Effective-Communication/dp/0596100167) của Stephen Few.
+    Cuốn sách sẽ giúp bạn tạo các bảng điều khiển thực sự hữu ích, không chỉ đẹp mắt.
 
 -   Truyền đạt ý tưởng hiệu quả thường được hỗ trợ bởi một số kiến thức về thiết kế đồ họa.
     [*The Non-Designer's Design Book*](https://www.amazon.com/Non-Designers-Design-Book-4th/dp/0133966151) của Robin Williams là một nơi tuyệt vời để bắt đầu.
