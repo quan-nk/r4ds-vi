@@ -21,7 +21,7 @@ Mô hình của chúng tôi về các bước của một dự án khoa học d�
 #| fig-cap: |
 #|   Trong mô hình workflow khoa học dữ liệu của chúng tôi, bạn bắt đầu với việc
 #|   nhập và sắp xếp dữ liệu. Tiếp theo, bạn hiểu dữ liệu của mình thông qua
-#|   một chu trình iterate đi iterate lại gồm biến đổi, visualization, và mô hình hóa.
+#|   một chu trình lặp đi lặp lại gồm biến đổi, visualization, và mô hình hóa.
 #|   Bạn kết thúc workflow bằng việc truyền đạt kết quả đến người khác.
 #| fig-alt: |
 #|   Sơ đồ hiển thị chu trình khoa học dữ liệu: Nhập -> Sắp xếp -> Hiểu
@@ -45,7 +45,7 @@ Biến đổi (transformation) bao gồm thu hẹp phạm vi vào các quan sát
 Kết hợp lại, sắp xếp và biến đổi được gọi là **xử lý dữ liệu** (wrangling) vì việc đưa dữ liệu vào dạng tự nhiên để làm việc thường cảm thấy như một cuộc chiến!
 
 Khi đã có tidy data với các biến bạn cần, có hai động cơ chính để tạo ra tri thức: visualization và mô hình hóa.
-Chúng có những điểm mạnh và điểm yếu bổ sung cho nhau, vì vậy bất kỳ phân tích dữ liệu thực tế nào cũng sẽ iterate đi iterate lại giữa chúng nhiều lần.
+Chúng có những điểm mạnh và điểm yếu bổ sung cho nhau, vì vậy bất kỳ phân tích dữ liệu thực tế nào cũng sẽ lặp đi lặp lại giữa chúng nhiều lần.
 
 **Trực quan hóa** (visualization) về cơ bản là một hoạt động của con người.
 Một hình trực quan tốt sẽ cho bạn thấy những điều bạn không ngờ đến hoặc đặt ra những câu hỏi mới về dữ liệu.
@@ -73,8 +73,8 @@ Xuyên suốt cuốn sách, chúng tôi sẽ chỉ cho bạn các tài nguyên �
 ## Cuốn sách này được tổ chức như thế nào
 
 Phần mô tả trước đó về các công cụ khoa học dữ liệu được tổ chức đại khái theo thứ tự mà bạn sử dụng chúng trong một phân tích (mặc dù, tất nhiên, bạn sẽ iterate qua chúng nhiều lần).
-Tuy nhiên, theo kinh nghiệm của chúng tôi, việc học nhập và sắp xếp dữ liệu trước không phải là cách tốt nhất vì 80% thời gian, nó nhàm chán và iterate đi iterate lại, còn 20% thời gian còn lại thì kỳ lạ và khó chịu.
-Đó không phải là nơi tốt để bắt đầu học một theme mới!
+Tuy nhiên, theo kinh nghiệm của chúng tôi, việc học nhập và sắp xếp dữ liệu trước không phải là cách tốt nhất vì 80% thời gian, nó nhàm chán và lặp đi lặp lại, còn 20% thời gian còn lại thì kỳ lạ và khó chịu.
+Đó không phải là nơi tốt để bắt đầu học một chủ đề mới!
 Thay vào đó, chúng ta sẽ bắt đầu với visualization và biến đổi dữ liệu đã được nhập và sắp xếp sẵn.
 Bằng cách đó, khi bạn nhập và sắp xếp dữ liệu của riêng mình, động lực của bạn sẽ vẫn cao vì bạn biết rằng nỗi vất vả đó xứng đáng.
 
@@ -84,13 +84,13 @@ Mặc dù có thể hấp dẫn khi bỏ qua các bài tập, không có cách n
 
 ## Những gì bạn sẽ không học
 
-Có một số theme quan trọng mà cuốn sách này không đề cập.
+Có một số chủ đề quan trọng mà cuốn sách này không đề cập.
 Chúng tôi tin rằng điều quan trọng là phải tập trung vào những điều cốt lõi để bạn có thể bắt đầu nhanh nhất có thể.
-Điều đó có nghĩa là cuốn sách này không thể đề cập mọi theme quan trọng.
+Điều đó có nghĩa là cuốn sách này không thể đề cập mọi chủ đề quan trọng.
 
 ### Mô hình hóa
 
-Mô hình hóa (modeling) cực kỳ quan trọng cho khoa học dữ liệu, nhưng đó là một theme lớn, và thật không may, chúng tôi không có đủ không gian để trình bày nó xứng đáng ở đây.
+Mô hình hóa (modeling) cực kỳ quan trọng cho khoa học dữ liệu, nhưng đó là một chủ đề lớn, và thật không may, chúng tôi không có đủ không gian để trình bày nó xứng đáng ở đây.
 Để tìm hiểu thêm về mô hình hóa, chúng tôi rất khuyến nghị [Tidy Modeling with R](https://www.tmwr.org) của các đồng nghiệp Max Kuhn và Julia Silge.
 Cuốn sách này sẽ dạy bạn họ package tidymodels, mà như bạn có thể đoán từ tên gọi, chia sẻ nhiều quy ước với các package tidyverse mà chúng ta sử dụng trong cuốn sách này.
 
@@ -98,7 +98,7 @@ Cuốn sách này sẽ dạy bạn họ package tidymodels, mà như bạn có t
 
 Cuốn sách này tự hào tập trung chủ yếu vào các tập dữ liệu nhỏ, nằm trong bộ nhớ.
 Đây là nơi đúng đắn để bắt đầu vì bạn không thể xử lý dữ liệu lớn (big data) trừ khi bạn có kinh nghiệm với dữ liệu nhỏ.
-Các công cụ bạn sẽ học trong phần lớn cuốn sách này có thể dễ dàng xử lý row trăm megabyte dữ liệu, và với một chút cẩn thận, bạn thường có thể dùng chúng để làm việc với vài gigabyte dữ liệu.
+Các công cụ bạn sẽ học trong phần lớn cuốn sách này có thể dễ dàng xử lý hàng trăm megabyte dữ liệu, và với một chút cẩn thận, bạn thường có thể dùng chúng để làm việc với vài gigabyte dữ liệu.
 Chúng tôi cũng sẽ chỉ cho bạn cách lấy dữ liệu từ database và file parquet, cả hai thường được dùng để lưu trữ dữ liệu lớn.
 Bạn không nhất thiết phải làm việc với toàn bộ tập dữ liệu, nhưng đó không phải vấn đề vì bạn chỉ cần một tập con hoặc mẫu con để trả lời câu hỏi mà bạn quan tâm.
 
@@ -150,7 +150,7 @@ Bạn sẽ tìm hiểu thêm khi chúng ta tiếp tục![^intro-1]
 #| echo: false
 #| out-width: ~
 #| fig-cap: |
-#|   IDE RStudio có hai vùng chính: gõ mã R trong console (console)
+#|   IDE RStudio có hai vùng chính: gõ mã R trong console
 #|   bên trái, và xem biểu đồ trong bảng đầu ra (output) bên phải.
 #| fig-alt: |
 #|   IDE RStudio với các bảng Console và Output được đánh dấu.

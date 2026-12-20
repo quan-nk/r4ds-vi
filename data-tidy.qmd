@@ -13,7 +13,7 @@ source("_common.R")
 > "Mọi tập tidy data đều giống nhau, nhưng mỗi tập dữ liệu lộn xộn thì lộn xộn theo cách riêng của nó."\
 > --- Hadley Wickham
 
-Trong chương này, bạn sẽ học một cách nhất quán để tổ chức dữ liệu trong R bằng một hệ thống gọi là **tidy data (tidy data)**.
+Trong chương này, bạn sẽ học một cách nhất quán để tổ chức dữ liệu trong R bằng một hệ thống gọi là **tidy data**.
 Việc đưa dữ liệu vào định dạng này đòi hỏi một chút công sức ban đầu, nhưng công sức đó sẽ được đền đáp về lâu dài.
 Khi bạn đã có tidy data và các công cụ gọn gàng được cung cấp bởi các package trong tidyverse, bạn sẽ tốn ít thời gian hơn nhiều để chuyển đổi dữ liệu từ dạng biểu diễn này sang dạng khác, cho phép bạn dành nhiều thời gian hơn cho những câu hỏi về dữ liệu mà bạn quan tâm.
 
@@ -23,7 +23,7 @@ Xoay cho phép bạn thay đổi hình dạng dữ liệu mà không thay đổi
 
 ### Điều kiện tiên quyết
 
-Trong chương này, chúng ta sẽ tập trung vào tidyr, một package cung cấp row loạt công cụ giúp chỉnh trang các tập dữ liệu lộn xộn.
+Trong chương này, chúng ta sẽ tập trung vào tidyr, một package cung cấp hàng loạt công cụ giúp chỉnh trang các tập dữ liệu lộn xộn.
 tidyr là một thành viên của tidyverse cốt lõi.
 
 ```{r}
@@ -53,8 +53,8 @@ Một trong số đó, `table1`, sẽ dễ làm việc hơn nhiều trong tidyve
 
 Có ba quy tắc liên quan với nhau tạo nên một tập tidy data:
 
-1.  Mỗi biến là một column (column); mỗi column là một biến.
-2.  Mỗi quan sát (observation) là một row (row); mỗi row là một quan sát.
+1.  Mỗi biến là một column; mỗi column là một biến.
+2.  Mỗi quan sát (observation) là một row; mỗi row là một quan sát.
 3.  Mỗi giá trị là một ô; mỗi ô là một giá trị duy nhất.
 
 @fig-tidy-structure minh họa các quy tắc này một cách trực quan.
@@ -163,7 +163,7 @@ Ba column đầu tiên (`artist`, `track` và `date.entered`) là các biến m�
 Sau đó chúng ta có 76 column (`wk1`-`wk76`) mô tả thứ hạng của bài hát trong mỗi tuần[^data-tidy-1].
 Ở đây, tên column là một biến (`week` - tuần) và các giá trị trong ô là một biến khác (`rank` - thứ hạng).
 
-[^data-tidy-1]: Bài hát sẽ được đưa vào list miễn là nó nằm trong top 100 tại một thời điểm nào đó trong năm 2000, và được theo dõi trong tối đa 72 tuần sau khi xuất hiện.
+[^data-tidy-1]: Bài hát sẽ được đưa vào danh sách miễn là nó nằm trong top 100 tại một thời điểm nào đó trong năm 2000, và được theo dõi trong tối đa 72 tuần sau khi xuất hiện.
 
 Để chỉnh trang dữ liệu này, chúng ta sẽ sử dụng `pivot_longer()`:
 
@@ -275,35 +275,35 @@ df |>
 
 Việc định hình lại hoạt động như thế nào?
 Sẽ dễ hơn nếu chúng ta nghĩ theo từng column.
-Như minh họa trong @fig-pivot-variables, các giá trị trong một column đã là biến trong tập dữ liệu ban đầu (`id`) cần được iterate lại, một lần cho mỗi column được xoay.
+Như minh họa trong @fig-pivot-variables, các giá trị trong một column đã là biến trong tập dữ liệu ban đầu (`id`) cần được lặp lại, một lần cho mỗi column được xoay.
 
 ```{r}
 #| label: fig-pivot-variables
 #| echo: false
 #| fig-cap: |
-#|   Các column đã là biến cần được iterate lại, một lần cho
+#|   Các column đã là biến cần được lặp lại, một lần cho
 #|   mỗi column được xoay.
 #| fig-alt: |
 #|   Sơ đồ cho thấy cách `pivot_longer()` biến đổi một tập
 #|   dữ liệu đơn giản, sử dụng màu sắc để làm nổi bật cách các giá trị trong column `id`
-#|   ("A", "B", "C") được iterate lại hai lần trong kết quả đầu ra vì có
+#|   ("A", "B", "C") được lặp lại hai lần trong kết quả đầu ra vì có
 #|   hai column đang được xoay ("bp1" và "bp2").
 knitr::include_graphics("diagrams/tidy-data/variables.png", dpi = 270)
 ```
 
 Tên column trở thành giá trị trong một biến mới, có tên được xác định bởi `names_to`, như minh họa trong @fig-pivot-names.
-Chúng cần được iterate lại một lần cho mỗi row trong tập dữ liệu ban đầu.
+Chúng cần được lặp lại một lần cho mỗi row trong tập dữ liệu ban đầu.
 
 ```{r}
 #| label: fig-pivot-names
 #| echo: false
 #| fig-cap: |
 #|   Tên column của các column được xoay trở thành giá trị trong một column mới. Các
-#|   giá trị cần được iterate lại một lần cho mỗi row của tập dữ liệu ban đầu.
+#|   giá trị cần được lặp lại một lần cho mỗi row của tập dữ liệu ban đầu.
 #| fig-alt: |
 #|   Sơ đồ cho thấy cách `pivot_longer()` biến đổi một tập
 #|   dữ liệu đơn giản, sử dụng màu sắc để làm nổi bật cách tên column ("bp1" và
-#|   "bp2") trở thành giá trị trong column `measurement` mới. Chúng được iterate lại
+#|   "bp2") trở thành giá trị trong column `measurement` mới. Chúng được lặp lại
 #|   ba lần vì có ba row trong dữ liệu đầu vào.
 knitr::include_graphics("diagrams/tidy-data/column-names.png", dpi = 270)
 ```
@@ -316,7 +316,7 @@ Chúng được tháo ra theo từng row.
 #| label: fig-pivot-values
 #| echo: false
 #| fig-cap: |
-#|   Số lượng giá trị được bảo toàn (không iterate lại), nhưng được tháo ra
+#|   Số lượng giá trị được bảo toàn (không lặp lại), nhưng được tháo ra
 #|   theo từng row.
 #| fig-alt: |
 #|   Sơ đồ cho thấy cách `pivot_longer()` biến đổi dữ liệu,

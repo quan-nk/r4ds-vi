@@ -42,8 +42,8 @@ Mỗi phép nối đều liên quan đến một cặp khóa: một khóa chính
 **Khóa chính** là một biến hoặc tập hợp các biến xác định duy nhất mỗi quan sát.
 Khi cần nhiều hơn một biến, khóa được gọi là **khóa phức hợp (compound key).** Ví dụ, trong nycflights13:
 
--   `airlines` ghi lại hai phần dữ liệu về mỗi hãng row không: mã hãng vận chuyển và tên đầy đủ.
-    Bạn có thể xác định một hãng row không bằng mã hãng vận chuyển hai chữ cái, làm cho `carrier` trở thành khóa chính.
+-   `airlines` ghi lại hai phần dữ liệu về mỗi hãng hàng không: mã hãng vận chuyển và tên đầy đủ.
+    Bạn có thể xác định một hãng hàng không bằng mã hãng vận chuyển hai chữ cái, làm cho `carrier` trở thành khóa chính.
 
     ```{r}
     airlines
@@ -128,7 +128,7 @@ weather |>
   filter(n > 1)
 ```
 
-Bạn cũng nên kiểm tra missing value (missing value) trong các khóa chính --- nếu một giá trị bị khuyết thì nó không thể xác định một quan sát!
+Bạn cũng nên kiểm tra missing value trong các khóa chính --- nếu một giá trị bị khuyết thì nó không thể xác định một quan sát!
 
 ```{r}
 planes |>
@@ -151,7 +151,7 @@ flights |>
   filter(n > 1)
 ```
 
-Việc không có giá trị trùng iterate có tự động làm cho `time_hour`-`carrier`-`flight` trở thành khóa chính không?
+Việc không có giá trị trùng lặp có tự động làm cho `time_hour`-`carrier`-`flight` trở thành khóa chính không?
 Đó chắc chắn là một khởi đầu tốt, nhưng nó không đảm bảo điều đó.
 Ví dụ, liệu độ cao và vĩ độ có phải là khóa chính tốt cho `airports` không?
 
@@ -162,7 +162,7 @@ airports |>
 ```
 
 Xác định một sân bay bằng độ cao và vĩ độ rõ ràng là một ý tưởng tồi, và nói chung không thể chỉ từ dữ liệu mà biết được liệu một tổ hợp biến có tạo thành một khóa chính tốt hay không.
-Nhưng đối với các chuyến bay, tổ hợp `time_hour`, `carrier`, và `flight` có vẻ hợp lý vì sẽ rất khó hiểu nếu một hãng row không và hành khách của họ có nhiều chuyến bay cùng số hiệu bay trên không cùng một lúc.
+Nhưng đối với các chuyến bay, tổ hợp `time_hour`, `carrier`, và `flight` có vẻ hợp lý vì sẽ rất khó hiểu nếu một hãng hàng không và hành khách của họ có nhiều chuyến bay cùng số hiệu bay trên không cùng một lúc.
 
 Tuy nhiên, chúng ta có thể sẽ tốt hơn nếu tạo một khóa thay thế (surrogate key) số đơn giản sử dụng số thứ tự row:
 
@@ -182,7 +182,7 @@ Khóa thay thế có thể đặc biệt hữu ích khi giao tiếp với ngư�
 2.  `weather` chỉ chứa thông tin cho ba sân bay xuất phát ở NYC.
     Nếu nó chứa bản ghi thời tiết cho tất cả các sân bay ở Mỹ, nó sẽ tạo thêm kết nối nào đến `flights`?
 
-3.  Các biến `year`, `month`, `day`, `hour`, và `origin` gần như tạo thành một khóa phức hợp cho `weather`, nhưng có một giờ có các quan sát trùng iterate.
+3.  Các biến `year`, `month`, `day`, `hour`, và `origin` gần như tạo thành một khóa phức hợp cho `weather`, nhưng có một giờ có các quan sát trùng lặp.
     Bạn có thể tìm ra điều gì đặc biệt về giờ đó không?
 
 4.  Chúng ta biết rằng một số ngày trong năm là đặc biệt và ít người bay hơn bình thường (ví dụ, đêm Giáng sinh và ngày Giáng sinh).
@@ -220,7 +220,7 @@ flights2
 Có bốn loại nối biến đổi, nhưng có một loại bạn sẽ dùng hầu như mọi lúc: `left_join()`.
 Nó đặc biệt vì đầu ra sẽ luôn có cùng số row với `x`, data frame mà bạn đang nối vào[^joins-2].
 Công dụng chính của `left_join()` là bổ sung thêm siêu dữ liệu (metadata).
-Ví dụ, chúng ta có thể sử dụng `left_join()` để thêm tên đầy đủ của hãng row không vào dữ liệu `flights2`:
+Ví dụ, chúng ta có thể sử dụng `left_join()` để thêm tên đầy đủ của hãng hàng không vào dữ liệu `flights2`:
 
 [^joins-2]: Điều đó không đúng 100%, nhưng bạn sẽ nhận được cảnh báo mỗi khi nó không đúng.
 
@@ -325,7 +325,7 @@ airports |>
 ```
 
 **Nối phản** thì ngược lại: chúng trả về tất cả các row trong `x` không có khớp trong `y`.
-Chúng hữu ích để tìm missing value **ngầm** (implicit) trong dữ liệu, theme của @sec-missing-implicit.
+Chúng hữu ích để tìm missing value **ngầm** (implicit) trong dữ liệu, chủ đề của @sec-missing-implicit.
 Giá trị khuyết ngầm không hiển thị dưới dạng `NA` mà chỉ tồn tại như một sự vắng mặt.
 Ví dụ, chúng ta có thể tìm các row bị thiếu trong `airports` bằng cách tìm các chuyến bay không có sân bay đích khớp:
 
@@ -365,7 +365,7 @@ flights2 |>
     (Gợi ý: một biến giải thích \~90% vấn đề.)
 
 5.  Thêm một column vào `planes` liệt kê mọi `carrier` đã bay máy bay đó.
-    Bạn có thể mong đợi rằng có một mối quan hệ ngầm giữa máy bay và hãng row không, vì mỗi máy bay được bay bởi một hãng duy nhất.
+    Bạn có thể mong đợi rằng có một mối quan hệ ngầm giữa máy bay và hãng hàng không, vì mỗi máy bay được bay bởi một hãng duy nhất.
     Xác nhận hoặc bác bỏ giả thuyết này bằng các công cụ bạn đã học trong các chương trước.
 
 6.  Thêm vĩ độ và kinh độ của sân bay xuất phát *và* sân bay đích vào `flights`.

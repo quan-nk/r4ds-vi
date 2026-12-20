@@ -7,7 +7,7 @@ source("_common.R")
 
 ## Giới thiệu
 
-Trong chương này, bạn sẽ học các công cụ để iterate (iteration), tức là thực hiện iterate đi iterate lại cùng một hành động trên các đối tượng khác nhau.
+Trong chương này, bạn sẽ học các công cụ để iterate (iteration), tức là thực hiện lặp đi lặp lại cùng một hành động trên các đối tượng khác nhau.
 Lặp trong R nhìn chung có xu hướng khá khác biệt so với các ngôn ngữ lập trình khác vì phần lớn nó được thực hiện ngầm và chúng ta có được nó miễn phí.
 Ví dụ, nếu bạn muốn nhân đôi một vector số `x` trong R, bạn chỉ cần viết `2 * x`.
 Trong hầu hết các ngôn ngữ khác, bạn cần phải nhân đôi từng phần tử của `x` một cách tường minh bằng một loop for nào đó.
@@ -59,7 +59,7 @@ df |> summarize(
 )
 ```
 
-Điều đó vi phạm quy tắc ngón tay cái của chúng ta là không bao giờ sao chép và dán quá hai lần, và bạn có thể tưởng tượng rằng điều này sẽ trở nên rất nhàm chán nếu bạn có row chục hoặc thậm chí row trăm column.
+Điều đó vi phạm quy tắc ngón tay cái của chúng ta là không bao giờ sao chép và dán quá hai lần, và bạn có thể tưởng tượng rằng điều này sẽ trở nên rất nhàm chán nếu bạn có hàng chục hoặc thậm chí hàng trăm column.
 Thay vào đó, bạn có thể sử dụng `across()`:
 
 ```{r}
@@ -138,7 +138,7 @@ median()
 ### Gọi nhiều hàm
 
 Trong các trường hợp phức tạp hơn, bạn có thể muốn cung cấp thêm argument hoặc thực hiện nhiều phép biến đổi.
-Hãy tạo động lực cho vấn đề này bằng một ví dụ đơn giản: điều gì xảy ra nếu chúng ta có một số missing value (missing value) trong dữ liệu?
+Hãy tạo động lực cho vấn đề này bằng một ví dụ đơn giản: điều gì xảy ra nếu chúng ta có một số missing value trong dữ liệu?
 `median()` lan truyền những missing value đó, cho chúng ta một đầu ra không tối ưu:
 
 ```{r}
@@ -431,7 +431,7 @@ Nếu cần, bạn có thể `pivot_wider()` kết quả này trở lại dạng
 
 ## Đọc nhiều tệp
 
-Trong phần trước, bạn đã học cách sử dụng `dplyr::across()` để iterate lại một phép biến đổi trên nhiều column.
+Trong phần trước, bạn đã học cách sử dụng `dplyr::across()` để lặp lại một phép biến đổi trên nhiều column.
 Trong phần này, bạn sẽ học cách sử dụng `purrr::map()` để làm gì đó với mỗi tệp trong một thư mục.
 Hãy bắt đầu với một chút động lực: hãy tưởng tượng bạn có một thư mục đầy các spreadsheet excel[^iteration-5] mà bạn muốn đọc.
 Bạn có thể làm điều đó bằng cách sao chép và dán:
@@ -453,7 +453,7 @@ Và sau đó sử dụng `dplyr::bind_rows()` để kết hợp tất cả lại
 data <- bind_rows(data2019, data2020, data2021, data2022)
 ```
 
-Bạn có thể tưởng tượng rằng điều này sẽ nhanh chóng trở nên nhàm chán, đặc biệt nếu bạn có row trăm tệp, không chỉ bốn.
+Bạn có thể tưởng tượng rằng điều này sẽ nhanh chóng trở nên nhàm chán, đặc biệt nếu bạn có hàng trăm tệp, không chỉ bốn.
 Các phần sau đây cho bạn thấy cách tự động hóa loại tác vụ này.
 Có ba bước cơ bản: sử dụng `list.files()` để liệt kê tất cả các tệp trong một thư mục, sau đó sử dụng `purrr::map()` để đọc từng tệp vào một list, rồi sử dụng `purrr::list_rbind()` để kết hợp chúng thành một data frame duy nhất.
 Sau đó chúng ta sẽ thảo luận cách xử lý các tình huống ngày càng không đồng nhất, khi bạn không thể làm chính xác cùng một việc cho mỗi tệp.
@@ -465,7 +465,7 @@ Bạn hầu như luôn sử dụng ba argument:
 
 -   Đối số đầu tiên, `path`, là thư mục cần tìm.
 
--   `pattern` là một regular expression (regular expression) dùng để lọc tên tệp.
+-   `pattern` là một regular expression dùng để lọc tên tệp.
     Mẫu phổ biến nhất là thứ gì đó như `[.]xlsx$` hoặc `[.]csv$` để tìm tất cả các tệp có phần mở rộng được chỉ định.
 
 -   `full.names` xác định liệu tên thư mục có nên được bao gồm trong đầu ra hay không.
@@ -496,7 +496,7 @@ gapminder_2007 <- readxl::read_excel("data/gapminder/2007.xlsx")
 
 Nhưng việc đặt mỗi spreadsheet vào biến riêng sẽ khiến việc làm việc với chúng trở nên khó khăn ở một vài bước sau.
 Thay vào đó, sẽ dễ dàng hơn khi đặt chúng vào một đối tượng duy nhất.
-Một list (list) là công cụ hoàn hảo cho công việc này:
+Một list là công cụ hoàn hảo cho công việc này:
 
 ```{r}
 #| eval: false

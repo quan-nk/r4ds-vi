@@ -14,7 +14,7 @@ Trong phần này của cuốn sách, bạn sẽ tìm hiểu về các loại bi
 #| echo: false
 #| fig-cap: |
 #|   Các tùy chọn biến đổi dữ liệu phụ thuộc rất nhiều vào loại
-#|   dữ liệu liên quan, theme của phần này trong cuốn sách.
+#|   dữ liệu liên quan, chủ đề của phần này trong cuốn sách.
 #| fig-alt: |
 #|   Mô hình khoa học dữ liệu của chúng tôi, với phần biến đổi được
 #|   đánh dấu bằng màu xanh.
@@ -31,13 +31,13 @@ Bạn có thể đọc các chương này khi cần; chúng được thiết k�
 -   @sec-numbers đi sâu vào các công cụ cho vector số, động lực chính của khoa học dữ liệu.
     Bạn sẽ học thêm về đếm và một loạt các function biến đổi và tóm tắt quan trọng.
 
--   @sec-strings sẽ cung cấp cho bạn các công cụ để làm việc với string (string): bạn sẽ cắt chúng, chia chúng, và ghép chúng lại với nhau.
+-   @sec-strings sẽ cung cấp cho bạn các công cụ để làm việc với string: bạn sẽ cắt chúng, chia chúng, và ghép chúng lại với nhau.
     Chương này chủ yếu tập trung vào package stringr, nhưng bạn cũng sẽ học thêm một số function tidyr dành riêng cho việc trích xuất dữ liệu từ string.
 
 -   @sec-regular-expressions giới thiệu cho bạn về regular expression, một công cụ mạnh mẽ để xử lý string.
     Chương này sẽ đưa bạn từ việc nghĩ rằng có con mèo đi trên bàn phím đến việc đọc và viết các mẫu string phức tạp.
 
--   @sec-factors giới thiệu factor (factor): kiểu dữ liệu mà R sử dụng để lưu trữ dữ liệu phân loại.
+-   @sec-factors giới thiệu factor: kiểu dữ liệu mà R sử dụng để lưu trữ dữ liệu phân loại.
     Bạn sử dụng factor khi một biến có tập hợp cố định các giá trị có thể, hoặc khi bạn muốn sử dụng thứ tự không theo bảng chữ cái của string.
 
 -   @sec-dates-and-times sẽ cung cấp cho bạn các công cụ chính để làm việc với ngày và ngày-giờ (date-time).

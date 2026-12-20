@@ -14,7 +14,7 @@ Thuật ngữ "regular expression" khá dài dòng, nên hầu hết mọi ngư�
 [^regexps-1]: Bạn có thể phát âm với g cứng (reg-x) hoặc g mềm (rej-x).
 
 Chương này bắt đầu với những kiến thức cơ bản về regular expression và các function stringr hữu ích nhất cho phân tích dữ liệu.
-Sau đó chúng ta sẽ mở rộng kiến thức của bạn về các mẫu và đề cập đến bảy theme quan trọng mới (thoát ký tự, neo, lớp ký tự, lớp viết tắt, bộ định lượng, thứ tự ưu tiên, và nhóm).
+Sau đó chúng ta sẽ mở rộng kiến thức của bạn về các mẫu và đề cập đến bảy chủ đề quan trọng mới (thoát ký tự, neo, lớp ký tự, lớp viết tắt, bộ định lượng, thứ tự ưu tiên, và nhóm).
 Tiếp theo, chúng ta sẽ nói về một số loại mẫu khác mà các function stringr có thể làm việc và các "cờ" (flag) khác nhau cho phép bạn điều chỉnh hoạt động của regular expression.
 Chúng ta sẽ kết thúc với một khảo sát về các nơi khác trong tidyverse và base R mà bạn có thể sử dụng regex.
 
@@ -69,8 +69,8 @@ str_view(fruit, "a...e")
 **Bộ định lượng (quantifier)** kiểm soát số lần một mẫu có thể khớp:
 
 -   `?` làm cho mẫu trở thành tùy chọn (tức là nó khớp 0 hoặc 1 lần)
--   `+` cho phép mẫu iterate lại (tức là nó khớp ít nhất một lần)
--   `*` cho phép mẫu là tùy chọn hoặc iterate lại (tức là nó khớp bất kỳ số lần nào, kể cả 0).
+-   `+` cho phép mẫu lặp lại (tức là nó khớp ít nhất một lần)
+-   `*` cho phép mẫu là tùy chọn hoặc lặp lại (tức là nó khớp bất kỳ số lần nào, kể cả 0).
 
 ```{r}
 # ab? khớp với "a", tùy chọn theo sau bởi "b".
@@ -93,7 +93,7 @@ str_view(words, "[^aeiou]y[^aeiou]")
 ```
 
 Bạn có thể sử dụng **phép thay thế (alternation)**, `|`, để chọn giữa một hoặc nhiều mẫu thay thế.
-Ví dụ, các mẫu sau tìm kiếm trái cây chứa "apple", "melon", hoặc "nut", hoặc một nguyên âm iterate lại.
+Ví dụ, các mẫu sau tìm kiếm trái cây chứa "apple", "melon", hoặc "nut", hoặc một nguyên âm lặp lại.
 
 ```{r}
 str_view(fruit, "apple|melon|nut")
@@ -134,7 +134,7 @@ Có vẻ như chúng đã tăng mạnh về độ phổ biến gần đây!
 
 ```{r}
 #| fig-alt: |
-#|   Một string thời gian thể hiện tỷ lệ tên em bé chứa chữ x.
+#|   Một chuỗi thời gian thể hiện tỷ lệ tên em bé chứa chữ x.
 #|   Tỷ lệ giảm dần từ 8 trên 1000 năm 1880 xuống 4 trên 1000 năm
 #|   1980, sau đó tăng nhanh lên 16 trên 1000 năm 2019.
 babynames |>
@@ -244,7 +244,7 @@ df <- tribble(
 )
 ```
 
-Để trích xuất dữ liệu này bằng `separate_wider_regex()` chúng ta chỉ cần xây dựng một string các regular expression khớp với từng phần.
+Để trích xuất dữ liệu này bằng `separate_wider_regex()` chúng ta chỉ cần xây dựng một chuỗi các regular expression khớp với từng phần.
 Nếu chúng ta muốn nội dung của phần đó xuất hiện trong kết quả đầu ra, chúng ta đặt tên cho nó:
 
 ```{r}
@@ -285,7 +285,7 @@ Bây giờ bạn đã hiểu những kiến thức cơ bản về ngôn ngữ m�
 Tiếp theo, bạn sẽ học về **neo (anchor)** cho phép bạn khớp ở đầu hoặc cuối string.
 Sau đó, bạn sẽ tìm hiểu thêm về **lớp ký tự** và các phím tắt của chúng cho phép bạn khớp bất kỳ ký tự nào từ một tập hợp.
 Tiếp theo, bạn sẽ tìm hiểu chi tiết cuối cùng về **bộ định lượng** kiểm soát số lần một mẫu có thể khớp.
-Sau đó, chúng ta phải đề cập đến theme quan trọng (nhưng phức tạp) về **thứ tự ưu tiên toán tử (operator precedence)** và dấu ngoặc đơn.
+Sau đó, chúng ta phải đề cập đến chủ đề quan trọng (nhưng phức tạp) về **thứ tự ưu tiên toán tử (operator precedence)** và dấu ngoặc đơn.
 Và chúng ta sẽ kết thúc với một số chi tiết về **nhóm (grouping)** các thành phần của mẫu.
 
 Các thuật ngữ chúng ta sử dụng ở đây là tên kỹ thuật cho mỗi thành phần.
@@ -444,7 +444,7 @@ Bạn cũng có thể chỉ định chính xác số lần khớp bằng `{}`:
 ### Thứ tự ưu tiên toán tử và dấu ngoặc đơn
 
 `ab+` khớp với cái gì?
-Nó khớp với "a" theo sau bởi một hoặc nhiều "b", hay nó khớp với "ab" iterate lại bất kỳ số lần nào?
+Nó khớp với "a" theo sau bởi một hoặc nhiều "b", hay nó khớp với "ab" lặp lại bất kỳ số lần nào?
 `^a|b$` khớp với cái gì?
 Nó khớp với toàn bộ string a hoặc toàn bộ string b, hay nó khớp với string bắt đầu bằng a hoặc string kết thúc bằng b?
 
@@ -460,7 +460,7 @@ Nhưng không giống đại số, bạn khó có thể nhớ các quy tắc ưu
 Ngoài việc ghi đè thứ tự ưu tiên toán tử, dấu ngoặc đơn còn có một tác dụng quan trọng khác: chúng tạo ra các **nhóm bắt giữ (capturing group)** cho phép bạn sử dụng các thành phần con của kết quả khớp.
 
 Cách đầu tiên để sử dụng nhóm bắt giữ là tham chiếu ngược lại trong một kết quả khớp bằng **tham chiếu ngược (back reference)**: `\1` tham chiếu đến kết quả khớp chứa trong dấu ngoặc đơn thứ nhất, `\2` trong dấu ngoặc đơn thứ hai, và cứ tiếp tục như vậy.
-Ví dụ, mẫu sau tìm tất cả trái cây có một cặp chữ cái iterate lại:
+Ví dụ, mẫu sau tìm tất cả trái cây có một cặp chữ cái lặp lại:
 
 ```{r}
 str_view(fruit, "(..)\\1")
@@ -528,7 +528,7 @@ str_match(x, "gr(?:e|a)y")
     e.  Có bảy chữ cái trở lên.
     f.  Chứa một cặp nguyên âm-phụ âm.
     g.  Chứa ít nhất hai cặp nguyên âm-phụ âm liên tiếp.
-    h.  Chỉ bao gồm các cặp nguyên âm-phụ âm iterate lại.
+    h.  Chỉ bao gồm các cặp nguyên âm-phụ âm lặp lại.
 
 4.  Tạo 11 regular expression khớp với cách viết tiếng Anh Mỹ hoặc Anh cho mỗi từ sau: airplane/aeroplane, aluminum/aluminium, analog/analogue, ass/arse, center/centre, defense/defence, donut/doughnut, gray/grey, modeling/modelling, skeptic/sceptic, summarize/summarise.
     Hãy cố gắng tạo regex ngắn nhất có thể!
@@ -763,8 +763,8 @@ Chúng ta chỉ cần tạo mẫu từ vector bằng `str_c()` và `str_flatten(
 str_c("\\b(", str_flatten(rgb, "|"), ")\\b")
 ```
 
-Chúng ta có thể làm mẫu này toàn diện hơn nếu chúng ta có một list tốt các màu.
-Một nơi chúng ta có thể bắt đầu là list các màu tích hợp sẵn mà R có thể sử dụng cho biểu đồ:
+Chúng ta có thể làm mẫu này toàn diện hơn nếu chúng ta có một danh sách tốt các màu.
+Một nơi chúng ta có thể bắt đầu là danh sách các màu tích hợp sẵn mà R có thể sử dụng cho biểu đồ:
 
 ```{r}
 str_view(colors())
@@ -778,7 +778,7 @@ cols <- cols[!str_detect(cols, "\\d")]
 str_view(cols)
 ```
 
-Sau đó chúng ta có thể biến list này thành một mẫu khổng lồ.
+Sau đó chúng ta có thể biến danh sách này thành một mẫu khổng lồ.
 Chúng ta sẽ không hiển thị mẫu ở đây vì nó quá lớn, nhưng bạn có thể thấy nó hoạt động:
 
 ```{r}
@@ -804,7 +804,7 @@ Nhưng nói chung, bất cứ khi nào bạn tạo mẫu từ các string có s�
     (Hãy nghĩ về cách bạn có thể phát hiện rồi loại bỏ các màu đã được bổ nghĩa).
 
 4.  Tạo một regular expression tìm bất kỳ tập dữ liệu nào trong base R.
-    Bạn có thể lấy list các tập dữ liệu này qua một cách sử dụng đặc biệt của function `data()`: `data(package = "datasets")$results[, "Item"]`.
+    Bạn có thể lấy danh sách các tập dữ liệu này qua một cách sử dụng đặc biệt của function `data()`: `data(package = "datasets")$results[, "Item"]`.
     Lưu ý rằng một số tập dữ liệu cũ là các vector riêng lẻ; chúng chứa tên "data frame" nhóm trong dấu ngoặc đơn, nên bạn sẽ cần loại bỏ phần đó.
 
 ## Biểu thức chính quy ở những nơi khác
@@ -862,5 +862,5 @@ Cũng tốt khi biết rằng stringr được xây dựng trên package stringi
 Nếu bạn gặp khó khăn khi tìm một function thực hiện những gì bạn cần trong stringr, đừng ngại tìm kiếm trong stringi.
 Bạn sẽ thấy stringi rất dễ tiếp cận vì nó tuân theo nhiều quy ước giống như stringr.
 
-Trong chương tiếp theo, chúng ta sẽ nói về một cấu trúc dữ liệu liên quan chặt chẽ đến string: factor (factor).
+Trong chương tiếp theo, chúng ta sẽ nói về một cấu trúc dữ liệu liên quan chặt chẽ đến string: factor.
 Nhân tố được sử dụng để biểu diễn dữ liệu phân loại trong R, tức là dữ liệu với một tập hợp cố định và đã biết các giá trị có thể được xác định bởi một vector string.

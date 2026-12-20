@@ -195,7 +195,7 @@ diamonds_db <- tbl(con, sql("SELECT * FROM diamonds"))
 ```
 :::
 
-Đối tượng này là **lười** (lazy); khi bạn dùng các function dplyr trên nó, dplyr không thực hiện công việc nào: nó chỉ ghi lại string thao tác mà bạn muốn thực hiện và chỉ thực thi khi cần thiết.
+Đối tượng này là **lười** (lazy); khi bạn dùng các function dplyr trên nó, dplyr không thực hiện công việc nào: nó chỉ ghi lại chuỗi thao tác mà bạn muốn thực hiện và chỉ thực thi khi cần thiết.
 Ví dụ, hãy xem pipeline sau:
 
 ```{r}
@@ -306,7 +306,7 @@ Nó không hoàn hảo, nhưng liên tục được cải thiện, và nếu b�
 
 ### SELECT
 
-Mệnh đề `SELECT` là trụ column của các truy vấn và thực hiện cùng công việc với `select()`, `mutate()`, `rename()`, `relocate()`, và, như bạn sẽ học trong phần tiếp theo, `summarize()`.
+Mệnh đề `SELECT` là trụ cột của các truy vấn và thực hiện cùng công việc với `select()`, `mutate()`, `rename()`, `relocate()`, và, như bạn sẽ học trong phần tiếp theo, `summarize()`.
 
 `select()`, `rename()`, và `relocate()` có các bản dịch rất trực tiếp sang `SELECT` vì chúng chỉ ảnh hưởng đến vị trí xuất hiện của column (nếu có) cùng với tên của nó:
 
@@ -330,7 +330,7 @@ Ví dụ này cũng cho bạn thấy cách SQL thực hiện đổi tên.
 Trong thuật ngữ SQL, đổi tên được gọi là **đặt bí danh** (aliasing) và được thực hiện bằng `AS`.
 Lưu ý rằng khác với `mutate()`, tên cũ nằm bên trái và tên mới nằm bên phải.
 
-:: callout-note
+::: callout-note
 Trong các ví dụ trên, lưu ý rằng `"year"` và `"type"` được bao trong dấu nháy kép.
 Đó là vì chúng là các **từ dành riêng** (reserved word) trong duckdb, nên dbplyr đặt chúng trong nháy kép để tránh nhầm lẫn giữa tên cột/bảng và toán tử SQL.
 
@@ -532,7 +532,7 @@ Nó có thể tự động xác định các kết nối giữa các bảng bằ
 ### Các function khác
 
 dbplyr cũng dịch các function khác như `distinct()`, `slice_*()`, và `intersect()`, cùng ngày càng nhiều function tidyr như `pivot_longer()` và `pivot_wider()`.
-Cách dễ nhất để xem list đầy đủ những gì hiện có là truy cập trang web dbplyr: <https://dbplyr.tidyverse.org/reference/>.
+Cách dễ nhất để xem danh sách đầy đủ những gì hiện có là truy cập trang web dbplyr: <https://dbplyr.tidyverse.org/reference/>.
 
 ### Bài tập
 
@@ -611,7 +611,7 @@ flights |>
 
 Ở đây điều quan trọng là phải `arrange()` dữ liệu, vì các bảng SQL không có thứ tự cố định.
 Thực tế, nếu bạn không dùng `arrange()`, bạn có thể nhận được các row theo thứ tự khác nhau mỗi lần!
-Lưu ý rằng đối với function cửa sổ, thông tin sắp xếp được iterate lại: mệnh đề `ORDER BY` của truy vấn chính không tự động áp dụng cho function cửa sổ.
+Lưu ý rằng đối với function cửa sổ, thông tin sắp xếp được lặp lại: mệnh đề `ORDER BY` của truy vấn chính không tự động áp dụng cho function cửa sổ.
 
 Một function SQL quan trọng khác là `CASE WHEN`. Nó được dùng làm bản dịch của `if_else()` và `case_when()`, function dplyr mà nó trực tiếp truyền cảm hứng.
 Đây là một vài ví dụ đơn giản:

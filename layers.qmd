@@ -7,13 +7,13 @@ source("_common.R")
 
 ## Giới thiệu
 
-Trong @sec-data-visualization, bạn đã học được nhiều hơn là chỉ cách tạo biểu đồ phân tán (scatter plot), biểu đồ column (bar chart), và biểu đồ hộp (box plot).
+Trong @sec-data-visualization, bạn đã học được nhiều hơn là chỉ cách tạo biểu đồ phân tán (scatter plot), biểu đồ cột (bar chart), và biểu đồ hộp (box plot).
 Bạn đã học được nền tảng mà bạn có thể sử dụng để tạo *bất kỳ* loại biểu đồ nào với ggplot2.
 
 Trong chương này, bạn sẽ mở rộng nền tảng đó khi tìm hiểu về ngữ pháp đồ họa theo lớp (layered grammar of graphics).
 Chúng ta sẽ bắt đầu với việc tìm hiểu sâu hơn về mapping thuộc tính đồ họa (aesthetic mapping), đối tượng đồ họa (geoms), và facet.
 Sau đó, bạn sẽ tìm hiểu về các phép biến đổi thống kê mà ggplot2 thực hiện ngầm khi tạo biểu đồ.
-Các phép biến đổi này được sử dụng để tính toán các giá trị mới để vẽ, chẳng hạn như chiều cao của các thanh trong biểu đồ column hoặc trung vị trong biểu đồ hộp.
+Các phép biến đổi này được sử dụng để tính toán các giá trị mới để vẽ, chẳng hạn như chiều cao của các thanh trong biểu đồ cột hoặc trung vị trong biểu đồ hộp.
 Bạn cũng sẽ tìm hiểu về điều chỉnh vị trí (position adjustment), giúp thay đổi cách các geom được hiển thị trong biểu đồ của bạn.
 Cuối cùng, chúng ta sẽ giới thiệu ngắn gọn về hệ tọa độ (coordinate system).
 
@@ -595,7 +595,7 @@ ggplot(mpg, aes(x = displ, y = hwy)) +
 
 ## Phép biến đổi thống kê
 
-Hãy xem xét một biểu đồ column cơ bản, được vẽ với `geom_bar()` hoặc `geom_col()`.
+Hãy xem xét một biểu đồ cột cơ bản, được vẽ với `geom_bar()` hoặc `geom_col()`.
 Biểu đồ sau hiển thị tổng số kim cương trong bộ dữ liệu `diamonds`, được nhóm theo `cut`.
 Bộ dữ liệu `diamonds` nằm trong package ggplot2 và chứa thông tin về \~54.000 viên kim cương, bao gồm `price`, `carat`, `color`, `clarity`, và `cut` của mỗi viên kim cương.
 Biểu đồ cho thấy nhiều kim cương hơn có sẵn với chất lượng cắt cao hơn so với chất lượng cắt thấp.
@@ -613,7 +613,7 @@ Trên trục x, biểu đồ hiển thị `cut`, một biến từ `diamonds`.
 Trên trục y, nó hiển thị count, nhưng count không phải là biến trong `diamonds`!
 Count đến từ đâu?
 Nhiều biểu đồ, như biểu đồ phân tán, vẽ các giá trị thô của bộ dữ liệu.
-Các biểu đồ khác, như biểu đồ column, tính toán các giá trị mới để vẽ:
+Các biểu đồ khác, như biểu đồ cột, tính toán các giá trị mới để vẽ:
 
 -   Biểu đồ column, biểu đồ tần suất, và đa giác tần suất chia dữ liệu thành các khoảng và sau đó vẽ số đếm của mỗi khoảng, số điểm rơi vào mỗi khoảng.
 
@@ -629,11 +629,11 @@ Thuật toán được sử dụng để tính toán các giá trị mới cho b
 #| echo: false
 #| out-width: "100%"
 #| fig-cap: |
-#|   Khi tạo biểu đồ column, đầu tiên chúng ta bắt đầu với dữ liệu thô, sau đó
+#|   Khi tạo biểu đồ cột, đầu tiên chúng ta bắt đầu với dữ liệu thô, sau đó
 #|   tổng hợp nó để đếm số quan sát trong mỗi thanh,
 #|   và cuối cùng mapping các biến được tính toán đó đến các thuộc tính đồ họa của biểu đồ.
 #| fig-alt: |
-#|   Một hình minh họa ba bước tạo biểu đồ column.
+#|   Một hình minh họa ba bước tạo biểu đồ cột.
 #|   Bước 1. geom_bar() bắt đầu với bộ dữ liệu diamonds. Bước 2. geom_bar()
 #|   biến đổi dữ liệu bằng stat count, trả về bộ dữ liệu gồm
 #|   giá trị cut và số đếm. Bước 3. geom_bar() sử dụng dữ liệu đã biến đổi để
@@ -667,7 +667,7 @@ Tuy nhiên, có ba lý do tại sao bạn có thể cần sử dụng stat một
     ```
 
 2.  Bạn có thể muốn ghi đè mapping mặc định từ biến đã biến đổi đến thuộc tính đồ họa.
-    Ví dụ, bạn có thể muốn hiển thị biểu đồ column tỷ lệ thay vì số đếm:
+    Ví dụ, bạn có thể muốn hiển thị biểu đồ cột tỷ lệ thay vì số đếm:
 
     ```{r}
     #| fig-alt: |
@@ -718,7 +718,7 @@ Mỗi stat là một function, vì vậy bạn có thể xem trợ giúp theo c�
 4.  `stat_smooth()` tính toán những biến nào?
     Những argument nào kiểm soát hành vi của nó?
 
-5.  Trong biểu đồ column tỷ lệ của chúng ta, chúng ta cần đặt `group = 1`.
+5.  Trong biểu đồ cột tỷ lệ của chúng ta, chúng ta cần đặt `group = 1`.
     Tại sao?
     Nói cách khác, vấn đề với hai biểu đồ sau là gì?
 
@@ -732,14 +732,14 @@ Mỗi stat là một function, vì vậy bạn có thể xem trợ giúp theo c�
 
 ## Điều chỉnh vị trí
 
-Còn một phép thuật nữa liên quan đến biểu đồ column.
-Bạn có thể tô màu biểu đồ column bằng thuộc tính đồ họa `color`, hoặc hữu ích hơn, thuộc tính đồ họa `fill`:
+Còn một phép thuật nữa liên quan đến biểu đồ cột.
+Bạn có thể tô màu biểu đồ cột bằng thuộc tính đồ họa `color`, hoặc hữu ích hơn, thuộc tính đồ họa `fill`:
 
 ```{r}
 #| layout-ncol: 2
 #| fig-width: 4
 #| fig-alt: |
-#|   Hai biểu đồ column của loại hệ dẫn động của xe. Trong biểu đồ đầu tiên, các thanh có
+#|   Hai biểu đồ cột của loại hệ dẫn động của xe. Trong biểu đồ đầu tiên, các thanh có
 #|   viền màu. Trong biểu đồ thứ hai, chúng được tô đầy màu. Chiều cao
 #|   của các thanh tương ứng với số lượng xe trong mỗi loại drv.
 # Trái
@@ -766,7 +766,7 @@ ggplot(mpg, aes(x = drv, fill = class)) +
 ```
 
 Việc xếp chồng được thực hiện tự động bằng **điều chỉnh vị trí** được chỉ định bởi argument `position`.
-Nếu bạn không muốn biểu đồ column xếp chồng, bạn có thể sử dụng một trong ba tùy chọn khác: `"identity"`, `"dodge"` hoặc `"fill"`.
+Nếu bạn không muốn biểu đồ cột xếp chồng, bạn có thể sử dụng một trong ba tùy chọn khác: `"identity"`, `"dodge"` hoặc `"fill"`.
 
 -   `position = "identity"` sẽ đặt mỗi đối tượng chính xác tại vị trí nó rơi trong ngữ cảnh của biểu đồ.
     Điều này không hữu ích lắm cho các thanh, vì nó chồng chéo chúng.
@@ -804,11 +804,11 @@ Nếu bạn không muốn biểu đồ column xếp chồng, bạn có thể s�
     #| layout-ncol: 2
     #| fig-width: 4
     #| fig-alt: |
-    #|   Bên trái, biểu đồ column phân đoạn của loại hệ dẫn động của xe, trong đó mỗi thanh được
+    #|   Bên trái, biểu đồ cột phân đoạn của loại hệ dẫn động của xe, trong đó mỗi thanh được
     #|   tô bằng màu cho các mức class. Chiều cao của mỗi thanh là 1 và
     #|   chiều cao của các phân đoạn có màu đại diện cho tỷ lệ xe
     #|   với một mức class nhất định trong một loại hệ dẫn động nhất định.
-    #|   Bên phải, biểu đồ column dodge của loại hệ dẫn động của xe. Các thanh dodge được
+    #|   Bên phải, biểu đồ cột dodge của loại hệ dẫn động của xe. Các thanh dodge được
     #|   nhóm theo mức hệ dẫn động. Trong mỗi nhóm, các thanh đại diện cho mỗi
     #|   mức class. Một số class được đại diện trong một số loại hệ dẫn động và
     #|   không được đại diện trong các loại khác, dẫn đến số lượng thanh không đều trong mỗi
@@ -823,7 +823,7 @@ Nếu bạn không muốn biểu đồ column xếp chồng, bạn có thể s�
       geom_bar(position = "dodge")
     ```
 
-Có một loại điều chỉnh khác không hữu ích cho biểu đồ column, nhưng có thể rất hữu ích cho biểu đồ phân tán.
+Có một loại điều chỉnh khác không hữu ích cho biểu đồ cột, nhưng có thể rất hữu ích cho biểu đồ phân tán.
 Hãy nhớ lại biểu đồ phân tán đầu tiên của chúng ta.
 Bạn có nhận ra rằng biểu đồ chỉ hiển thị 126 điểm, mặc dù có 234 quan sát trong bộ dữ liệu không?
 
@@ -915,14 +915,14 @@ Có hai hệ tọa độ khác đôi khi hữu ích.
     ```
 
 -   `coord_polar()` sử dụng tọa độ cực.
-    Tọa độ cực cho thấy một mối liên hệ thú vị giữa biểu đồ column và biểu đồ Coxcomb.
+    Tọa độ cực cho thấy một mối liên hệ thú vị giữa biểu đồ cột và biểu đồ Coxcomb.
 
     ```{r}
     #| layout-ncol: 2
     #| fig-width: 3
     #| fig-asp: 1
     #| fig-alt: |
-    #|   Có hai biểu đồ. Bên trái là biểu đồ column của clarity của kim cương,
+    #|   Có hai biểu đồ. Bên trái là biểu đồ cột của clarity của kim cương,
     #|   bên phải là biểu đồ Coxcomb của cùng dữ liệu.
     bar <- ggplot(data = diamonds) +
       geom_bar(
@@ -938,7 +938,7 @@ Có hai hệ tọa độ khác đôi khi hữu ích.
 
 ### Bài tập
 
-1.  Biến một biểu đồ column xếp chồng thành biểu đồ tròn bằng `coord_polar()`.
+1.  Biến một biểu đồ cột xếp chồng thành biểu đồ tròn bằng `coord_polar()`.
 
 2.  Sự khác biệt giữa `coord_quickmap()` và `coord_map()` là gì?
 
@@ -991,7 +991,7 @@ Sau đó bạn sẽ chọn một hệ tọa độ để đặt các geom vào, s
 #|   cho thấy có bao nhiêu kim cương ở mức cắt đó. Sau đó, các giá trị này được
 #|   mapping đến chiều cao của các thanh.
 #| fig-cap: |
-#|   Các bước đi từ dữ liệu thô đến bảng tần suất đến biểu đồ column trong đó
+#|   Các bước đi từ dữ liệu thô đến bảng tần suất đến biểu đồ cột trong đó
 #|   chiều cao các thanh đại diện cho tần suất.
 knitr::include_graphics("images/visualization-grammar.png")
 ```
@@ -1000,14 +1000,14 @@ Tại thời điểm này, bạn sẽ có một biểu đồ hoàn chỉnh, như
 Bạn cũng có thể mở rộng biểu đồ bằng cách thêm một hoặc nhiều lớp bổ sung, trong đó mỗi lớp bổ sung sử dụng một bộ dữ liệu, một geom, một tập hợp mapping, một stat, và một điều chỉnh vị trí.
 
 Bạn có thể sử dụng phương pháp này để xây dựng *bất kỳ* biểu đồ nào mà bạn tưởng tượng.
-Nói cách khác, bạn có thể sử dụng mẫu mã mà bạn đã học trong chương này để xây dựng row trăm nghìn biểu đồ độc đáo.
+Nói cách khác, bạn có thể sử dụng mẫu mã mà bạn đã học trong chương này để xây dựng hàng trăm nghìn biểu đồ độc đáo.
 
 Nếu bạn muốn tìm hiểu thêm về nền tảng lý thuyết của ggplot2, bạn có thể thích đọc "[The Layered Grammar of Graphics](https://vita.had.co.nz/papers/layered-grammar.pdf)", bài báo khoa học mô tả chi tiết lý thuyết của ggplot2.
 
 ## Tóm tắt
 
 Trong chương này bạn đã tìm hiểu về ngữ pháp đồ họa theo lớp bắt đầu với thuộc tính đồ họa và đối tượng hình học để xây dựng biểu đồ đơn giản, facet để chia biểu đồ thành các tập con, thống kê để hiểu cách geom được tính toán, điều chỉnh vị trí để kiểm soát các chi tiết vị trí khi các geom có thể chồng chéo, và hệ tọa độ cho phép bạn thay đổi căn bản ý nghĩa của `x` và `y`.
-Một lớp mà chúng ta chưa đề cập đến là theme (theme), sẽ được giới thiệu trong @sec-themes.
+Một lớp mà chúng ta chưa đề cập đến là theme, sẽ được giới thiệu trong @sec-themes.
 
 Hai tài nguyên rất hữu ích để có cái nhìn tổng quan về toàn bộ chức năng của ggplot2 là bảng tóm tắt ggplot2 (bạn có thể tìm tại <https://posit.co/resources/cheatsheets>) và trang web package ggplot2 ([https://ggplot2.tidyverse.org](https://ggplot2.tidyverse.org/)).
 

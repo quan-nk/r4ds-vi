@@ -7,7 +7,7 @@ source("_common.R")
 
 ## Giới thiệu
 
-Cho đến nay, bạn đã sử dụng khá nhiều string (string) mà chưa tìm hiểu nhiều về chi tiết.
+Cho đến nay, bạn đã sử dụng khá nhiều string mà chưa tìm hiểu nhiều về chi tiết.
 Bây giờ là lúc đi sâu vào chúng, tìm hiểu cách string hoạt động, và nắm vững một số công cụ xử lý string mạnh mẽ mà bạn có trong tay.
 
 Chúng ta sẽ bắt đầu với chi tiết về cách tạo string và vector ký tự (character vector).
@@ -119,7 +119,7 @@ Nhưng nếu string của bạn chứa `)"` thì bạn có thể dùng `r"[]"` h
 
 Ngoài `"`, `'`, và `\`, còn một số ký tự đặc biệt khác có thể hữu ích.
 Phổ biến nhất là `\n`, xuống dòng mới, và `\t`, tab. Đôi khi bạn cũng sẽ thấy các string chứa ký tự Unicode thoát bắt đầu bằng `\u` hoặc `\U`.
-Đây là cách viết các ký tự không phải tiếng Anh hoạt động trên mọi hệ thống. Bạn có thể xem list đầy đủ các ký tự đặc biệt khác trong `?Quotes`.
+Đây là cách viết các ký tự không phải tiếng Anh hoạt động trên mọi hệ thống. Bạn có thể xem danh sách đầy đủ các ký tự đặc biệt khác trong `?Quotes`.
 
 ```{r}
 x <- c("one\ntwo", "one\ttwo", "\u00b5", "\U0001f604")
@@ -580,7 +580,7 @@ Nếu may mắn, nó sẽ được ghi trong tài liệu dữ liệu.
 Nó không hoàn hảo và hoạt động tốt hơn khi bạn có nhiều văn bản (không như ở đây), nhưng đó là điểm khởi đầu hợp lý.
 Hãy chuẩn bị thử vài mã hóa khác nhau trước khi tìm được đúng.
 
-Mã hóa là theme phong phú và phức tạp; chúng ta mới chỉ chạm vào bề mặt ở đây.
+Mã hóa là chủ đề phong phú và phức tạp; chúng ta mới chỉ chạm vào bề mặt ở đây.
 Nếu bạn muốn tìm hiểu thêm, chúng tôi khuyến nghị đọc giải thích chi tiết tại <http://kunststube.net/encoding/>.
 
 ### Biến thể chữ cái
@@ -614,7 +614,7 @@ Cuối cùng, có một số function stringr mà hành vi phụ thuộc vào **
 Ngôn ngữ địa phương tương tự như ngôn ngữ nhưng bao gồm một chỉ định vùng tùy chọn để xử lý biến thể trong cùng một ngôn ngữ.
 Ngôn ngữ địa phương được chỉ định bằng chữ viết tắt ngôn ngữ viết thường, tùy chọn theo sau bởi `_` và mã vùng viết hoa.
 Ví dụ, "en" là tiếng Anh, "en_GB" là tiếng Anh Anh, và "en_US" là tiếng Anh Mỹ.
-Nếu bạn chưa biết mã cho ngôn ngữ của mình, [Wikipedia](https://en.wikipedia.org/wiki/List_of_ISO_639-1_codes) có list tốt, và bạn có thể xem ngôn ngữ nào được hỗ trợ trong stringr bằng cách xem `stringi::stri_locale_list()`.
+Nếu bạn chưa biết mã cho ngôn ngữ của mình, [Wikipedia](https://en.wikipedia.org/wiki/List_of_ISO_639-1_codes) có danh sách tốt, và bạn có thể xem ngôn ngữ nào được hỗ trợ trong stringr bằng cách xem `stringi::stri_locale_list()`.
 
 Các function string base R tự động sử dụng ngôn ngữ địa phương do hệ điều hành thiết lập.
 Điều này có nghĩa là các function string base R hoạt động đúng như bạn mong đợi cho ngôn ngữ của mình, nhưng mã của bạn có thể hoạt động khác nếu chia sẻ với ai đó sống ở quốc gia khác.
@@ -646,4 +646,4 @@ str_sort(c("a", "c", "ch", "h", "z"), locale = "cs")
 
 Trong chương này, bạn đã tìm hiểu về một số sức mạnh của package stringr: cách tạo, kết hợp, và trích xuất string, cũng như một số thách thức bạn có thể gặp với string không phải tiếng Anh.
 Bây giờ là lúc tìm hiểu một trong những công cụ quan trọng và mạnh mẽ nhất để làm việc với string: regular expression.
-Biểu thức chính quy là ngôn ngữ rất ngắn gọn nhưng rất biểu cảm để mô tả các mẫu trong string và là theme của chương tiếp theo.
+Biểu thức chính quy là ngôn ngữ rất ngắn gọn nhưng rất biểu cảm để mô tả các mẫu trong string và là chủ đề của chương tiếp theo.

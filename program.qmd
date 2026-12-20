@@ -35,10 +35,10 @@ Trong ba chương tiếp theo, bạn sẽ học các kỹ năng để cải thi�
 
 1.  Sao chép-và-dán là một công cụ mạnh mẽ, nhưng bạn nên tránh làm điều đó quá hai lần.
     Lặp lại bản thân trong mã là nguy hiểm vì nó có thể dễ dàng dẫn đến lỗi và sự không nhất quán.
-    Thay vào đó, trong @sec-functions, bạn sẽ học cách viết **hàm** (function) cho phép bạn trích xuất mã tidyverse iterate lại để có thể dễ dàng tái sử dụng.
+    Thay vào đó, trong @sec-functions, bạn sẽ học cách viết **hàm** (function) cho phép bạn trích xuất mã tidyverse lặp lại để có thể dễ dàng tái sử dụng.
 
-2.  Function trích xuất mã iterate lại, nhưng bạn thường cần thực hiện cùng hành động trên các đầu vào khác nhau.
-    Bạn cần các công cụ **lặp** (iteration) cho phép bạn thực hiện những việc tương tự iterate đi iterate lại.
+2.  Function trích xuất mã lặp lại, nhưng bạn thường cần thực hiện cùng hành động trên các đầu vào khác nhau.
+    Bạn cần các công cụ **lặp** (iteration) cho phép bạn thực hiện những việc tương tự lặp đi lặp lại.
     Các công cụ này bao gồm loop for và lập trình function, mà bạn sẽ tìm hiểu trong @sec-iteration.
 
 3.  Khi bạn đọc thêm mã do người khác viết, bạn sẽ thấy nhiều mã không sử dụng tidyverse.

@@ -59,7 +59,7 @@ Tên ngắn tiết kiệm tương đối ít thời gian khi viết mã (đặc 
 
 Nếu bạn có nhiều tên cho những thứ liên quan, hãy cố gắng nhất quán.
 Sự không nhất quán dễ phát sinh khi bạn quên quy ước trước đó, nên đừng cảm thấy tệ nếu phải quay lại và đổi tên.
-Nói chung, nếu bạn có nhiều biến là biến thể của một theme, tốt hơn là đặt tiền tố chung thay vì hậu tố chung vì tự động hoàn thành hoạt động tốt nhất ở đầu biến.
+Nói chung, nếu bạn có nhiều biến là biến thể của một chủ đề, tốt hơn là đặt tiền tố chung thay vì hậu tố chung vì tự động hoàn thành hoạt động tốt nhất ở đầu biến.
 
 ## Dấu cách
 
@@ -87,7 +87,7 @@ mean (x ,na.rm=TRUE)
 ```
 
 Có thể thêm dấu cách phụ nếu nó cải thiện sự căn chỉnh.
-Ví dụ, nếu bạn đang tạo nhiều biến trong `mutate()`, bạn có thể muốn thêm dấu cách để tất cả các `=` thẳng row.[^workflow-style-1]
+Ví dụ, nếu bạn đang tạo nhiều biến trong `mutate()`, bạn có thể muốn thêm dấu cách để tất cả các `=` thẳng hàng.[^workflow-style-1]
 Điều này giúp dễ dàng lướt qua mã hơn.
 
 [^workflow-style-1]: Vì `dep_time` ở định dạng `HMM` hoặc `HHMM`, chúng ta sử dụng phép chia nguyên (`%/%`) để lấy giờ và phần dư (còn gọi là modulo, `%%`) để lấy phút.
@@ -278,7 +278,7 @@ Trong chương này, bạn đã học các nguyên tắc quan trọng nhất v�
 Ban đầu chúng có thể cảm thấy như một tập hợp các quy tắc tùy ý (vì đúng là vậy!) nhưng theo thời gian, khi bạn viết nhiều mã hơn và chia sẻ mã với nhiều người hơn, bạn sẽ thấy phong cách nhất quán quan trọng như thế nào.
 Và đừng quên package styler: đây là cách tuyệt vời để nhanh chóng cải thiện chất lượng mã có phong cách kém.
 
-Trong chương tiếp theo, chúng ta quay lại các công cụ khoa học dữ liệu, học về tidy data (tidy data).
+Trong chương tiếp theo, chúng ta quay lại các công cụ khoa học dữ liệu, học về tidy data.
 Dữ liệu gọn gàng là cách nhất quán để tổ chức data frame được sử dụng xuyên suốt tidyverse.
 Sự nhất quán này giúp cuộc sống của bạn dễ dàng hơn vì khi bạn có tidy data, nó hoạt động với phần lớn các function tidyverse.
 Tất nhiên, cuộc sống không bao giờ dễ dàng, và hầu hết các tập dữ liệu bạn gặp ngoài thực tế sẽ chưa gọn gàng sẵn.

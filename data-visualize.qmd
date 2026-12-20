@@ -188,7 +188,7 @@ Nhưng bản thân chim cánh cụt vẫn chưa có trên biểu đồ.
 Để làm điều đó, chúng ta cần định nghĩa một **geom**: đối tượng đồ họa mà biểu đồ sử dụng để biểu diễn dữ liệu.
 Các geoms này được cung cấp trong ggplot2 với các function bắt đầu bằng `geom_`.
 Người ta thường mô tả biểu đồ bằng loại geom mà biểu đồ sử dụng.
-Ví dụ, biểu đồ column (bar chart) sử dụng geom column (`geom_bar()`), biểu đồ đường sử dụng geom đường (`geom_line()`), biểu đồ hộp (box plot) sử dụng geom hộp (`geom_boxplot()`), biểu đồ phân tán sử dụng geom điểm (`geom_point()`), và cứ thế tiếp tục.
+Ví dụ, biểu đồ cột (bar chart) sử dụng geom column (`geom_bar()`), biểu đồ đường sử dụng geom đường (`geom_line()`), biểu đồ hộp (box plot) sử dụng geom hộp (`geom_boxplot()`), biểu đồ phân tán sử dụng geom điểm (`geom_point()`), và cứ thế tiếp tục.
 
 Function `geom_point()` thêm một lớp điểm vào biểu đồ của bạn, tạo ra một biểu đồ phân tán.
 ggplot2 đi kèm với nhiều function geom, mỗi function thêm một loại lớp khác nhau vào biểu đồ.
@@ -377,7 +377,7 @@ Cuối cùng chúng ta đã có một biểu đồ khớp hoàn hảo với "m�
     Giá trị mặc định của argument là gì?
     Tạo một biểu đồ phân tán mà bạn sử dụng thành công argument này được đặt thành `TRUE`.
 
-7.  Thêm comment sau vào biểu đồ bạn đã tạo trong bài tập trước: "Data come from the palmerpenguins package." Gợi ý: Xem tài liệu của `labs()`.
+7.  Thêm chú thích sau vào biểu đồ bạn đã tạo trong bài tập trước: "Data come from the palmerpenguins package." Gợi ý: Xem tài liệu của `labs()`.
 
 8.  Tái tạo biểu đồ trực quan sau đây.
     `bill_depth_mm` nên được mapping đến thuộc tính đồ họa nào?
@@ -478,7 +478,7 @@ Cách bạn visualization phân phối của một biến phụ thuộc vào lo�
 ### Biến phân loại
 
 Một biến là **phân loại (categorical)** nếu nó chỉ có thể nhận một trong một tập hợp nhỏ các giá trị.
-Để kiểm tra phân phối của một biến phân loại, bạn có thể sử dụng biểu đồ column (bar chart).
+Để kiểm tra phân phối của một biến phân loại, bạn có thể sử dụng biểu đồ cột (bar chart).
 Chiều cao của các thanh hiển thị có bao nhiêu quan sát xảy ra với mỗi giá trị `x`.
 
 ```{r}
@@ -489,7 +489,7 @@ ggplot(penguins, aes(x = species)) +
   geom_bar()
 ```
 
-Trong biểu đồ column của các biến phân loại với các mức không có thứ tự, như `species` của chim cánh cụt ở trên, thường nên sắp xếp lại các thanh dựa trên tần suất của chúng.
+Trong biểu đồ cột của các biến phân loại với các mức không có thứ tự, như `species` của chim cánh cụt ở trên, thường nên sắp xếp lại các thanh dựa trên tần suất của chúng.
 Làm như vậy đòi hỏi phải chuyển đổi biến thành một factor (cách R xử lý dữ liệu phân loại) và sau đó sắp xếp lại các mức của factor đó.
 
 ```{r}
@@ -562,7 +562,7 @@ ggplot(penguins, aes(x = body_mass_g)) +
 
 ### Bài tập
 
-1.  Tạo biểu đồ column của `species` trong `penguins`, trong đó bạn gán `species` cho thuộc tính đồ họa `y`.
+1.  Tạo biểu đồ cột của `species` trong `penguins`, trong đó bạn gán `species` cho thuộc tính đồ họa `y`.
     Biểu đồ này khác như thế nào?
 
 2.  Hai biểu đồ sau đây khác nhau như thế nào?
@@ -665,8 +665,8 @@ Lưu ý thuật ngữ chúng ta đã sử dụng ở đây:
 
 ### Hai biến phân loại
 
-Chúng ta có thể sử dụng biểu đồ column xếp chồng để visualization mối quan hệ giữa hai biến phân loại.
-Ví dụ, hai biểu đồ column xếp chồng sau đều hiển thị mối quan hệ giữa `island` và `species`, hoặc cụ thể hơn, visualization phân phối của `species` trong mỗi đảo.
+Chúng ta có thể sử dụng biểu đồ cột xếp chồng để visualization mối quan hệ giữa hai biến phân loại.
+Ví dụ, hai biểu đồ cột xếp chồng sau đều hiển thị mối quan hệ giữa `island` và `species`, hoặc cụ thể hơn, visualization phân phối của `species` trong mỗi đảo.
 
 Biểu đồ đầu tiên hiển thị tần suất của mỗi loài chim cánh cụt trên mỗi đảo.
 Biểu đồ tần suất cho thấy có số lượng Adelie bằng nhau trên mỗi đảo.
@@ -691,7 +691,7 @@ ggplot(penguins, aes(x = island, fill = species)) +
   geom_bar(position = "fill")
 ```
 
-Trong việc tạo các biểu đồ column này, chúng ta mapping biến sẽ được tách thành các thanh đến thuộc tính đồ họa `x`, và biến sẽ thay đổi màu sắc bên trong các thanh đến thuộc tính đồ họa `fill`.
+Trong việc tạo các biểu đồ cột này, chúng ta mapping biến sẽ được tách thành các thanh đến thuộc tính đồ họa `x`, và biến sẽ thay đổi màu sắc bên trong các thanh đến thuộc tính đồ họa `fill`.
 Thật không may, ggplot2 gắn nhãn trục y là `"count"` theo mặc định, nhưng đây là điều chúng ta có thể ghi đè bằng cách thêm một lớp `labs()` trong đó chúng ta chỉ định nhãn trục y là `"proportion"`.
 
 ```{r}
@@ -799,7 +799,7 @@ Bạn sẽ tìm hiểu về nhiều geom khác để visualization phân phối 
       labs(color = "Species")
     ```
 
-7.  Tạo hai biểu đồ column xếp chồng sau.
+7.  Tạo hai biểu đồ cột xếp chồng sau.
     Câu hỏi nào bạn có thể trả lời với biểu đồ thứ nhất?
     Câu hỏi nào bạn có thể trả lời với biểu đồ thứ hai?
 
@@ -894,7 +894,7 @@ Chúng ta bắt đầu với ý tưởng cơ bản làm nền tảng cho ggplot2
 Sau đó, bạn đã học về việc tăng độ phức tạp và cải thiện cách trình bày biểu đồ theo từng lớp.
 Bạn cũng đã học về các biểu đồ thường được sử dụng để visualization phân phối của một biến đơn lẻ cũng như visualization mối quan hệ giữa hai hoặc nhiều biến, bằng cách tận dụng các mapping thuộc tính đồ họa bổ sung và/hoặc chia biểu đồ thành các biểu đồ nhỏ sử dụng facet.
 
-Chúng ta sẽ sử dụng visualization iterate đi iterate lại trong suốt cuốn sách này, giới thiệu các kỹ thuật mới khi cần thiết cũng như đi sâu hơn vào việc tạo visualization với ggplot2 trong @sec-layers đến @sec-communication.
+Chúng ta sẽ sử dụng visualization lặp đi lặp lại trong suốt cuốn sách này, giới thiệu các kỹ thuật mới khi cần thiết cũng như đi sâu hơn vào việc tạo visualization với ggplot2 trong @sec-layers đến @sec-communication.
 
 Với kiến thức cơ bản về visualization trong tay, trong chương tiếp theo chúng ta sẽ chuyển hướng một chút và đưa ra một số lời khuyên thực tế về workflow.
 Chúng tôi xen kẽ lời khuyên về workflow với các công cụ khoa học dữ liệu trong phần này của cuốn sách vì nó sẽ giúp bạn duy trì tổ chức khi viết ngày càng nhiều mã R.

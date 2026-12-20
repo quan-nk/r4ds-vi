@@ -12,7 +12,7 @@ Thường thì bạn sẽ cần tạo một số biến (variable) mới hoặc 
 Bạn sẽ học cách làm tất cả những điều đó (và nhiều hơn nữa!) trong chương này, chương sẽ giới thiệu cho bạn về biến đổi dữ liệu (data transformation) bằng package **dplyr** và một tập dữ liệu mới về các chuyến bay khởi hành từ Thành phố New York năm 2013.
 
 Mục tiêu của chương này là cung cấp cho bạn cái nhìn tổng quan về tất cả các công cụ chính để biến đổi một data frame.
-Chúng ta sẽ bắt đầu với các function thao tác trên row (row) rồi đến column (column) của data frame, sau đó quay lại nói thêm về pipe (pipe), một công cụ quan trọng mà bạn sử dụng để kết hợp các động từ.
+Chúng ta sẽ bắt đầu với các function thao tác trên row rồi đến column của data frame, sau đó quay lại nói thêm về pipe (pipe), một công cụ quan trọng mà bạn sử dụng để kết hợp các động từ.
 Tiếp theo, chúng ta sẽ giới thiệu khả năng làm việc với nhóm (group).
 Chúng ta sẽ kết thúc chương với một nghiên cứu tình huống (case study) minh họa các function này trong thực tế.
 Trong các chương sau, chúng ta sẽ quay lại các function này chi tiết hơn khi bắt đầu đào sâu vào các loại dữ liệu cụ thể (ví dụ: số, string, ngày tháng).
@@ -193,7 +193,7 @@ Lưu ý rằng số row không thay đổi -- chúng ta chỉ sắp xếp dữ l
 Tuy nhiên, phần lớn thời gian bạn sẽ muốn tìm tổ hợp duy nhất của một số biến, vì vậy bạn cũng có thể tùy chọn cung cấp tên column:
 
 ```{r}
-# Xóa các row trùng iterate, nếu có
+# Xóa các row trùng lặp, nếu có
 flights |>
   distinct()
 
@@ -313,7 +313,7 @@ Thường thì câu trả lời đúng là một đối tượng mới được 
 
 ### `select()` {#sec-select}
 
-Không hiếm khi bạn nhận được tập dữ liệu với row trăm hoặc thậm chí row nghìn biến.
+Không hiếm khi bạn nhận được tập dữ liệu với hàng trăm hoặc thậm chí hàng nghìn biến.
 Trong tình huống này, thách thức đầu tiên thường chỉ là tập trung vào các biến bạn quan tâm.
 `select()` cho phép bạn nhanh chóng thu hẹp vào một tập con hữu ích bằng các thao tác dựa trên tên của các biến:
 
@@ -361,7 +361,7 @@ Có một số function trợ giúp bạn có thể sử dụng bên trong `sele
 -   `num_range("x", 1:3)`: khớp `x1`, `x2` và `x3`.
 
 Xem `?select` để biết thêm chi tiết.
-Khi bạn biết regular expression (regular expression) (theme của @sec-regular-expressions), bạn cũng sẽ có thể sử dụng `matches()` để chọn các biến khớp với một mẫu.
+Khi bạn biết regular expression (chủ đề của @sec-regular-expressions), bạn cũng sẽ có thể sử dụng `matches()` để chọn các biến khớp với một mẫu.
 
 Bạn có thể đổi tên biến khi `select()` bằng cách sử dụng `=`.
 Tên mới xuất hiện ở bên trái của `=`, và biến cũ xuất hiện ở bên phải:
@@ -573,7 +573,7 @@ flights |>
 ```
 
 Ồ không!
-Có gì đó sai, và tất cả kết quả của chúng ta đều là `NA` (đọc là "N-A"), ký hiệu của R cho missing value (missing value).
+Có gì đó sai, và tất cả kết quả của chúng ta đều là `NA` (đọc là "N-A"), ký hiệu của R cho missing value.
 Điều này xảy ra vì một số chuyến bay có dữ liệu khuyết trong column delay, và khi chúng ta tính trung bình bao gồm những giá trị đó, chúng ta nhận được kết quả `NA`.
 Chúng ta sẽ quay lại thảo luận chi tiết về missing value trong @sec-missing-values, nhưng bây giờ, chúng ta sẽ bảo function `mean()` bỏ qua tất cả missing value bằng cách đặt argument `na.rm` thành `TRUE`:
 
